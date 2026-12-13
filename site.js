@@ -14,8 +14,12 @@ const SANITY_DATASET = "production";
 const NEWS_QUERY =
   '*[_type == "news" && siteKey == "corporate"] | order(publishedAt desc)' +
   "{title, category, publishedAt, externalUrl, body, \"slug\": slug.current}";
+const HOME_NEWS_QUERY =
+  '*[_type == "news" && siteKey == "corporate"] | order(publishedAt desc)[0...3]' +
+  "{title, category, publishedAt, externalUrl, \"slug\": slug.current}";
 
 function formatNewsDate(value) {
+  if (value == null || value === "") return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
   const parts = new Intl.DateTimeFormat("ja-JP", {
@@ -65,11 +69,12 @@ function newsItemElement(item) {
 function renderNewsDetail(item) {
   const archive = document.querySelector(".news-archive");
   if (!archive) return false;
-  document.title = `${item.title} | 合同会社REALIFE`;
+  const title = item.title || "お知らせ";
+  document.title = `${title} | 合同会社REALIFE`;
   const heading = document.querySelector(".sub-hero h1");
-  if (heading) heading.textContent = item.title || "お知らせ";
+  if (heading) heading.textContent = title;
   const crumb = document.querySelector(".breadcrumb [aria-current]");
-  if (crumb) crumb.textContent = item.title || "お知らせ";
+  if (crumb) crumb.textContent = title;
 
   const article = document.createElement("article");
   const date = formatNewsDate(item.publishedAt);
@@ -104,9 +109,10 @@ function renderNewsDetail(item) {
 async function loadNews() {
   const list = document.querySelector(".news-list");
   if (!list) return;
+  const isArchive = location.pathname.endsWith("news.html");
   const url =
     `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v2025-02-19/data/query/` +
-    `${SANITY_DATASET}?query=${encodeURIComponent(NEWS_QUERY)}`;
+    `${SANITY_DATASET}?query=${encodeURIComponent(isArchive ? NEWS_QUERY : HOME_NEWS_QUERY)}`;
   const response = await fetch(url);
   if (!response.ok) return;
   const { result } = await response.json();
@@ -117,8 +123,7 @@ async function loadNews() {
     const item = result.find(entry => entry.slug === slug);
     if (item && renderNewsDetail(item)) return;
   }
-  const isArchive = location.pathname.endsWith("news.html");
-  const items = isArchive ? result : result.slice(0, 3);
+  const items = result;
   list.replaceChildren(...items.map(newsItemElement));
 }
 
