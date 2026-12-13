@@ -30,7 +30,7 @@
   .wrap{padding-inline:20px}
   .service-text p{line-height:1.8}
   .brand-intro{padding:20px}
-  .brand-intro .button{width:100%;text-align:center}
+  .brand-intro .button{display:block;width:100%;text-align:center}
   .quality-item{padding:20px}
 }
 @media(min-width:641px) and (max-width:1024px){
