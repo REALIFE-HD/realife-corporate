@@ -201,7 +201,7 @@ async function loadInsights(){
     if(Array.isArray(items)&&items.length)list.replaceChildren(...items.map(articleRow));else empty();
     renderFilter(document.querySelector(".filter"),(cats||[]).filter(Boolean),category,"insights.html");
     renderPager(document.querySelector(".pager"),total||0,page,"insights.html",category);
-  }catch(error){console.warn("CMS insights unavailable",error);if(!home)empty();}
+  }catch(error){console.warn("CMS insights unavailable",error);if(!home)list.replaceChildren(el("li","empty","記事を読み込めませんでした。時間をおいて再度お試しください。"));}
 }
 loadNews();
 loadInsights();
