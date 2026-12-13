@@ -19,7 +19,7 @@ async function sanity(query,params={}){
   return (await response.json()).result;
 }
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function fmtDate(iso){return iso.slice(0,10).replaceAll("-",".");}
+function fmtDate(iso){if(typeof iso!=="string"||!iso.trim())return "";return iso.slice(0,10).replaceAll("-",".");}
 function safeUrl(value){try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch{}return null;}
 function setMeta(title,description,image){
   document.title=title+" | 合同会社REALIFE";
@@ -59,9 +59,11 @@ function newsRow(item){
   const li=el("li"),a=el("a");
   const ext=item.externalUrl?safeUrl(item.externalUrl):null;
   a.href=ext||"news.html?slug="+encodeURIComponent(item.slug||"");
-  const time=el("time",null,fmtDate(item.publishedAt));time.dateTime=item.publishedAt;
+  const date=fmtDate(item.publishedAt);
+  const time=el("time",null,date);
+  if(item.publishedAt)time.dateTime=item.publishedAt;
   const arrow=el("span","news-arrow",ext?"↗":"→");arrow.setAttribute("aria-hidden","true");
-  a.append(time,el("span","news-category",item.category||"お知らせ"),el("span","news-title",item.title),arrow);
+  a.append(time,el("span","news-category",item.category||"お知らせ"),el("span","news-title",item.title||"お知らせ"),arrow);
   li.append(a);return li;
 }
 const NEWS_BASE='_type=="news" && siteKey=="corporate" && defined(publishedAt) && publishedAt<=now()';
@@ -80,13 +82,14 @@ async function loadNews(){
     if(slug){
       const item=await sanity('*['+NEWS_BASE+' && slug.current==$slug][0]{title,category,publishedAt,body}',{slug});
       if(item){
+        const title=item.title||"お知らせ";
         const article=el("article","post");
-        article.append(el("p","post-meta",fmtDate(item.publishedAt)+"　"+(item.category||"お知らせ")),el("h2",null,item.title));
+        article.append(el("p","post-meta",fmtDate(item.publishedAt)+"　"+(item.category||"お知らせ")),el("h2",null,title));
         for(const para of String(item.body||"").split(/\n{2,}/).filter(Boolean)) article.append(el("p",null,para));
         article.append(backButton("お知らせ一覧へ戻る","news.html"));
         list.replaceWith(article);
         document.querySelector(".filter")?.remove();document.querySelector(".pager")?.remove();
-        setMeta(item.title,String(item.body||"").replace(/\s+/g," ").slice(0,110));
+        setMeta(title,String(item.body||"").replace(/\s+/g," ").slice(0,110));
         return;
       }
     }
