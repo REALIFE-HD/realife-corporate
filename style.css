@@ -225,3 +225,5 @@ a:hover .photo img{transform:scale(1.035)}
 @media(max-width:650px){.insight-list a{grid-template-columns:1fr;gap:12px}}
 .message-title{margin:6px 0 4px;font-size:clamp(19px,2.4vw,24px);line-height:1.6}
 .prose .signature{margin-top:28px;text-align:right;font-weight:700}
+
+.aquafino{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif}
