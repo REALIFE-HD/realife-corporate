@@ -183,6 +183,11 @@ a:hover .photo img{transform:scale(1.035)}
 .service-details section .eyebrow{font-size:12px;letter-spacing:.1em;margin:0 0 7px}
 .service-details section h2:not(:first-child){margin:0}
 .service-details section h2{font-size:clamp(21px,2.6vw,27px)}
+.service-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.service-table th,.service-table td{border-top:1px solid var(--line);padding:10px 0;vertical-align:top;text-align:left}
+.service-table tr:last-child th,.service-table tr:last-child td{border-bottom:1px solid var(--line)}
+.service-table th{font-weight:800;width:38%;padding-right:12px}
+.service-table td{color:var(--text);line-height:1.7}
 @media(max-width:650px){.service-details{grid-template-columns:1fr;gap:22px;margin-top:30px}}
 .service-photo{margin:0 0 14px}
 .service-photo img{width:100%;aspect-ratio:1.65;object-fit:cover}
@@ -223,3 +228,5 @@ a:hover .photo img{transform:scale(1.035)}
 .post-figure{margin:22px 0}
 .post-figure img{width:100%;height:auto}
 .post ol,.post ul:not(.insight-list){padding-left:1.4em;line-height:1.9}
+
+.aquafino{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif;letter-spacing:.04em}
