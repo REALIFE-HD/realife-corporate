@@ -21,6 +21,7 @@ async function sanity(query,params={}){
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function fmtDate(iso){if(typeof iso!=="string"||!iso.trim())return "";return iso.slice(0,10).replaceAll("-",".");}
 function safeUrl(value){try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch{}return null;}
+function safeArticleUrl(value){try{if(typeof value!=="string"||!value.trim())return null;const u=new URL(value,location.href);if(["https:","http:","mailto:","tel:"].includes(u.protocol))return u.href;}catch{}return null;}
 function setMeta(title,description,image){
   document.title=title+" | 合同会社REALIFE";
   const set=(sel,attr,val)=>{if(!val)return;let m=document.head.querySelector(sel);if(!m){m=document.createElement("meta");m.setAttribute(attr[0],attr[1]);document.head.append(m);}m.setAttribute("content",val);};
@@ -111,30 +112,52 @@ async function loadNews(){
 }
 
 /* INSIGHTS: Sanity "article" documents. Only published, dated articles are shown. */
-const ART_BASE='_type=="article" && defined(slug.current) && defined(publishedAt) && publishedAt<=now() && (!defined(siteKey) || siteKey=="corporate")';
-const ART_FIELDS='title,"slug":slug.current,publishedAt,"updatedAt":coalesce(updatedAt,_updatedAt),"category":coalesce(category,categories[0]),"excerpt":coalesce(excerpt,description,summary),"thumb":coalesce(thumbnail.asset->url,mainImage.asset->url,image.asset->url)';
+const ART_BASE='_type=="article" && (!defined(siteKey) || siteKey=="corporate") && defined(slug.current) && defined(publishedAt) && publishedAt<=now()';
+const ART_FIELDS='title,"slug":slug.current,publishedAt,"updatedAt":_updatedAt,category,"excerpt":summary,seoDescription,"author":select(defined(author->name)=>author->name,author),"thumb":thumbnail.asset->url,"thumbAlt":thumbnail.alt';
+const BODY_FIELD='"body":body[]{...,_type=="image"=>{"url":asset->url,alt}}';
 function articleRow(item){
   const li=el("li"),a=el("a");a.href="insights.html?slug="+encodeURIComponent(item.slug);
-  if(item.thumb){const img=el("img");img.src=item.thumb+"?w=480&fit=max&auto=format";img.alt="";img.loading="lazy";a.append(img);}
+  if(item.thumb){const img=el("img");img.src=item.thumb+"?w=480&fit=max&auto=format";img.alt=item.thumbAlt||"";img.loading="lazy";a.append(img);}
   const box=el("div");
   const time=el("time",null,fmtDate(item.publishedAt));time.dateTime=item.publishedAt;
   box.append(time,el("span","news-category",item.category||"記事"),el("strong",null,item.title));
   if(item.excerpt)box.append(el("p",null,item.excerpt));
   a.append(box);li.append(a);return li;
 }
+function renderSpans(block){
+  const defs=Object.fromEntries((block.markDefs||[]).map(d=>[d._key,d]));
+  const out=[];
+  for(const child of block.children||[]){
+    if(child._type!=="span"||!child.text)continue;
+    let node=document.createTextNode(child.text);
+    for(const mark of child.marks||[]){
+      const def=defs[mark];
+      if(def&&def._type==="link"){const href=safeArticleUrl(def.href);if(href){const a=el("a");a.href=href;a.rel="noopener";a.append(node);node=a;}}
+      else if(mark==="strong"){const e=el("strong");e.append(node);node=e;}
+      else if(mark==="em"){const e=el("em");e.append(node);node=e;}
+    }
+    out.push(node);
+  }
+  return out;
+}
 function renderBlocks(body){
   const frag=document.createDocumentFragment();
   if(typeof body==="string"){for(const p of body.split(/\n{2,}/).filter(Boolean))frag.append(el("p",null,p));return frag;}
   if(!Array.isArray(body))return frag;
-  let ul=null;
+  let list=null,listTag="";
   for(const b of body){
+    if(b._type==="image"&&b.url){list=null;const fig=el("figure","post-figure"),img=el("img");img.src=b.url+"?w=1200&fit=max&auto=format";img.alt=b.alt||"";img.loading="lazy";fig.append(img);frag.append(fig);continue;}
     if(b._type!=="block")continue;
-    const text=(b.children||[]).map(c=>c.text||"").join("");
-    if(!text)continue;
-    if(b.listItem){if(!ul){ul=el("ul");frag.append(ul);}ul.append(el("li",null,text));continue;}
-    ul=null;
+    const nodes=renderSpans(b);
+    if(!nodes.length)continue;
+    if(b.listItem){
+      const tag=b.listItem==="number"?"ol":"ul";
+      if(!list||listTag!==tag){list=el(tag);listTag=tag;frag.append(list);}
+      const li=el("li");li.append(...nodes);list.append(li);continue;
+    }
+    list=null;
     const tag={h2:"h2",h3:"h3",h4:"h4",blockquote:"blockquote"}[b.style]||"p";
-    frag.append(el(tag,null,text));
+    const e=el(tag);e.append(...nodes);frag.append(e);
   }
   return frag;
 }
@@ -152,35 +175,36 @@ async function loadInsights(){
     }
     const slug=q.get("slug");
     if(slug){
-      const item=await sanity('*['+ART_BASE+' && slug.current==$slug][0]{'+ART_FIELDS+',body}',{slug});
+      const item=await sanity('*['+ART_BASE+' && slug.current==$slug][0]{'+ART_FIELDS+','+BODY_FIELD+'}',{slug});
       if(item){
-        const related=await sanity('*['+ART_BASE+' && slug.current!=$slug && coalesce(category,categories[0])==$cat] | order(publishedAt desc)[0...3]{'+ART_FIELDS+'}',{slug,cat:item.category||""});
+        const related=await sanity('*['+ART_BASE+' && slug.current!=$slug && category==$cat] | order(publishedAt desc)[0...3]{'+ART_FIELDS+'}',{slug,cat:item.category||""});
         const article=el("article","post");
         const upd=item.updatedAt&&item.updatedAt.slice(0,10)!==item.publishedAt.slice(0,10)?"　更新 "+fmtDate(item.updatedAt):"";
-        article.append(el("p","post-meta",fmtDate(item.publishedAt)+upd+"　"+(item.category||"記事")),el("h2",null,item.title));
-        if(item.thumb){const img=el("img","post-thumb");img.src=item.thumb+"?w=1200&fit=max&auto=format";img.alt="";article.append(img);}
+        const by=typeof item.author==="string"&&item.author?"　"+item.author:"";
+        article.append(el("p","post-meta",fmtDate(item.publishedAt)+upd+"　"+(item.category||"記事")+by),el("h2",null,item.title));
+        if(item.thumb){const img=el("img","post-thumb");img.src=item.thumb+"?w=1200&fit=max&auto=format";img.alt=item.thumbAlt||"";article.append(img);}
         article.append(renderBlocks(item.body));
         if(related&&related.length){const ul=el("ul","insight-list");ul.append(...related.map(articleRow));article.append(el("h3",null,"関連記事"),ul);}
         article.append(backButton("記事一覧へ戻る","insights.html"));
         list.replaceWith(article);document.querySelector(".filter")?.remove();document.querySelector(".pager")?.remove();
-        setMeta(item.title,item.excerpt||item.title,item.thumb);
+        setMeta(item.title,item.seoDescription||item.excerpt||item.title,item.thumb);
         return;
       }
     }
     const category=q.get("category")||"";
     const page=Math.max(1,parseInt(q.get("page"),10)||1);
-    const filter=category?' && coalesce(category,categories[0])==$category':'';
+    const filter=category?' && category==$category':'';
     const params=category?{category}:{};
     const base='*['+ART_BASE+filter+']';
     const [items,total,cats]=await Promise.all([
       sanity(base+' | order(publishedAt desc)[$from...$to]{'+ART_FIELDS+'}',{...params,from:(page-1)*PAGE_SIZE,to:page*PAGE_SIZE}),
       sanity('count('+base+')',params),
-      sanity('array::unique(*['+ART_BASE+']{"c":coalesce(category,categories[0])}.c)')
+      sanity('array::unique(*['+ART_BASE+'].category)')
     ]);
     if(Array.isArray(items)&&items.length)list.replaceChildren(...items.map(articleRow));else empty();
     renderFilter(document.querySelector(".filter"),(cats||[]).filter(Boolean),category,"insights.html");
     renderPager(document.querySelector(".pager"),total||0,page,"insights.html",category);
-  }catch(error){console.warn("CMS insights unavailable",error);if(!home)empty();}
+  }catch(error){console.warn("CMS insights unavailable",error);if(!home)list.replaceChildren(el("li","empty","記事を読み込めませんでした。時間をおいて再度お試しください。"));}
 }
 loadNews();
 loadInsights();
