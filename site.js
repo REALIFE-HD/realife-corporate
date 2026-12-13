@@ -109,7 +109,7 @@ async function loadNews(){
 }
 
 /* INSIGHTS: Sanity "article" documents. Only published, dated articles are shown. */
-const ART_BASE='_type=="article" && siteKey=="corporate" && defined(slug.current) && defined(publishedAt) && publishedAt<=now()';
+const ART_BASE='_type=="article" && (!defined(siteKey) || siteKey=="corporate") && defined(slug.current) && defined(publishedAt) && publishedAt<=now()';
 const ART_FIELDS='title,"slug":slug.current,publishedAt,"updatedAt":_updatedAt,category,"excerpt":summary,seoDescription,"author":select(defined(author->name)=>author->name,author),"thumb":thumbnail.asset->url,"thumbAlt":thumbnail.alt';
 const BODY_FIELD='"body":body[]{...,_type=="image"=>{"url":asset->url,alt}}';
 function articleRow(item){
