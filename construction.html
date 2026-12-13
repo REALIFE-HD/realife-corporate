@@ -10,8 +10,8 @@
 <meta property="og:description" content="合同会社REALIFEの建設事業。コーティング、仮設工事、大規模修繕工事、建物メンテナンスを通じて、建物の価値向上と長寿命化に取り組んでいます。">
 <meta property="og:image" content="assets/construction.webp">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="construction.css">
 <script src="site.js" defer></script>
-
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -21,7 +21,7 @@
 <nav aria-label="メインナビゲーション"><a href="news.html"><strong>NEWS</strong><small>お知らせ</small></a><a href="about.html"><strong>ABOUT</strong><small>企業理念</small></a><a href="business.html"><strong>BUSINESS</strong><small>事業紹介</small></a><a href="company.html"><strong>COMPANY</strong><small>企業情報</small></a><a href="recruit.html"><strong>RECRUIT</strong><small>採用情報</small></a><a href="contact.html"><strong>CONTACT</strong><small>お問い合わせ</small></a></nav>
 </dialog>
 <main id="main">
-    <header class="sub-hero"><div class="photo"><img src="assets/construction.webp" alt="" loading="lazy"></div><div class="wrap"><p class="eyebrow">CONSTRUCTION</p><h1>建設事業</h1></div></header>
+    <header class="sub-hero construction-sub-hero"><div class="photo"><img src="assets/construction.webp" alt="" loading="lazy"></div><div class="wrap"><p class="eyebrow">CONSTRUCTION</p><h1>建設事業</h1></div></header>
     <nav class="wrap breadcrumb" aria-label="パンくずリスト"><a href="index.html">TOP</a> <span aria-hidden="true">/</span> <a href="business.html">事業紹介</a> <span aria-hidden="true">/</span> <span aria-current="page">建設事業</span></nav>
     <div class="wrap prose">
         <h2>建物の価値を高め、未来へつなぐ。</h2>
@@ -29,14 +29,13 @@
         <p>住宅やマンション、商業施設など、建物にはそれぞれ異なる役割があり、利用環境や経年変化に応じた適切な施工と維持管理が求められます。</p>
         <p>建材を保護するコーティング、建設現場を支える仮設工事、建物の機能を維持する大規模修繕工事、劣化予防につながる建物メンテナンス。</p>
         <p>これらの事業を通じて、安全で快適な住環境の実現と、建物の持続的な価値の向上を目指します。</p>
-
         <p class="eyebrow">SERVICES</p>
         <h2>主な事業領域</h2>
         <p>コーティング、仮設工事、大規模修繕工事、建物メンテナンスの4つを主な事業領域としています。</p>
-
-        <div class="service-details">
+        <div class="service-block">
             <section id="coating">
                 <figure class="service-photo"><img src="assets/coating.webp" alt="木の床と大きな窓のある住宅の室内" loading="lazy"></figure>
+                <div class="service-text">
                 <p class="eyebrow">COATING</p>
                 <h2>コーティング</h2>
                 <p>美しさを守り、快適な暮らしを支える。</p>
@@ -54,10 +53,18 @@
                 <p>住まいの美しさと快適性を守る住宅向けコーティングブランド。</p>
                 <p>個別の仕様や提供内容は、<span class="aquafino">AQUAFINO</span>公式サイトまたはお問い合わせでご確認ください。</p>
                 <a class="button" href="https://realife-coating.com/"><span class="aquafino">AQUAFINO</span>公式サイト<span aria-hidden="true">→</span></a>
+                </div>
             </section>
-
+            <div class="brand-intro aquafino-intro">
+                <h3>AQUAFINO 住宅向けコーティングブランド</h3>
+                <p>住まいの美しさと快適性を守る住宅向けコーティングブランド。水性フロアコーティングを中心に、暮らしや住環境に合わせたサービスを展開しています。</p>
+                <a class="button" href="https://realife-coating.com/"><span class="aquafino">AQUAFINO</span>公式サイト<span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="service-block">
             <section id="scaffolding">
                 <figure class="service-photo"><img src="assets/scaffolding.webp" alt="建物の外側に組まれた足場" loading="lazy"></figure>
+                <div class="service-text">
                 <p class="eyebrow">SCAFFOLDING</p>
                 <h2>仮設工事</h2>
                 <p>建設現場を支える施工環境づくり。</p>
@@ -70,10 +77,13 @@
                     <tr><th>仮設設備</th><td>現場条件に応じた仮設設備</td></tr>
                     <tr><th>仮設計画</th><td>工事内容に応じた施工環境の検討</td></tr>
                 </table></div>
+                </div>
             </section>
-
+        </div>
+        <div class="service-block">
             <section id="renovation">
                 <figure class="service-photo"><img src="assets/renovation.webp" alt="改修工事中の集合住宅" loading="lazy"></figure>
+                <div class="service-text">
                 <p class="eyebrow">RENOVATION</p>
                 <h2>大規模修繕工事</h2>
                 <p>建物の機能と資産価値を守る。</p>
@@ -87,10 +97,13 @@
                     <tr><th>塗装工事</th><td>建物の保護と美観の維持</td></tr>
                     <tr><th>修繕・改修工事</th><td>建物の状態に応じた機能の維持・回復</td></tr>
                 </table></div>
+                </div>
             </section>
-
+        </div>
+        <div class="service-block">
             <section id="maintenance">
                 <figure class="service-photo"><img src="assets/maintenance.webp" alt="建物の外壁付近を飛ぶ調査用ドローン" loading="lazy"></figure>
+                <div class="service-text">
                 <p class="eyebrow">MAINTENANCE</p>
                 <h2>建物メンテナンス</h2>
                 <p>予防保全で建物の長寿命化を支える。</p>
@@ -108,20 +121,19 @@
                 <h3>ドローンによる建物調査</h3>
                 <p>ドローンを活用することで、高所などの確認が難しい箇所を撮影し、建物の状態把握や維持管理に役立てることを目指します。</p>
                 <p>建物の特性や周辺環境、調査目的に応じて適切な調査方法を検討します。</p>
+                </div>
             </section>
         </div>
-
         <h2>品質と安全を大切にした事業運営</h2>
         <p>建設事業において、施工品質と安全性は事業活動の基本となるものです。</p>
         <p>REALIFEでは、現場条件や建物の状態を踏まえた施工計画、業務の標準化、協力会社との連携を通じて、品質と安全性の向上に取り組みます。</p>
         <p>また、新しい技術やデジタルツールを積極的に取り入れ、業務の効率化と持続的なサービス品質の向上を目指します。</p>
-        <div class="service-table-wrap"><table class="service-table">
-            <tr><th>品質管理</th><td>施工手順・品質基準の整備</td></tr>
-            <tr><th>安全管理</th><td>現場環境や施工条件に応じた安全への配慮</td></tr>
-            <tr><th>協力会社との連携</th><td>専門性を生かした施工体制づくり</td></tr>
-            <tr><th>技術活用</th><td>デジタル技術による業務効率化</td></tr>
-        </table></div>
-
+        <div class="quality-grid">
+            <div class="quality-item"><strong>品質管理</strong><p>施工手順・品質基準の整備</p></div>
+            <div class="quality-item"><strong>安全管理</strong><p>現場環境や施工条件に応じた安全への配慮</p></div>
+            <div class="quality-item"><strong>協力会社との連携</strong><p>専門性を生かした施工体制づくり</p></div>
+            <div class="quality-item"><strong>技術活用</strong><p>デジタル技術による業務効率化</p></div>
+        </div>
         <h2>建設事業に関するお問い合わせ</h2>
         <p>工事やコーティング、建物の点検・維持管理に関するご相談は、お問い合わせページよりご連絡ください。</p>
         <a class="button" href="contact.html">お問い合わせ<span aria-hidden="true">→</span></a>
