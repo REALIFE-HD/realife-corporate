@@ -21,6 +21,7 @@ async function sanity(query,params={}){
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function fmtDate(iso){return iso.slice(0,10).replaceAll("-",".");}
 function safeUrl(value){try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch{}return null;}
+function safeArticleUrl(value){try{if(typeof value!=="string"||!value.trim())return null;const u=new URL(value,location.href);if(["https:","http:","mailto:","tel:"].includes(u.protocol))return u.href;}catch{}return null;}
 function setMeta(title,description,image){
   document.title=title+" | 合同会社REALIFE";
   const set=(sel,attr,val)=>{if(!val)return;let m=document.head.querySelector(sel);if(!m){m=document.createElement("meta");m.setAttribute(attr[0],attr[1]);document.head.append(m);}m.setAttribute("content",val);};
@@ -128,7 +129,7 @@ function renderSpans(block){
     let node=document.createTextNode(child.text);
     for(const mark of child.marks||[]){
       const def=defs[mark];
-      if(def&&def._type==="link"){const href=safeUrl(def.href);if(href){const a=el("a");a.href=href;a.rel="noopener";a.append(node);node=a;}}
+      if(def&&def._type==="link"){const href=safeArticleUrl(def.href);if(href){const a=el("a");a.href=href;a.rel="noopener";a.append(node);node=a;}}
       else if(mark==="strong"){const e=el("strong");e.append(node);node=e;}
       else if(mark==="em"){const e=el("em");e.append(node);node=e;}
     }
