@@ -254,3 +254,11 @@ a:hover .photo img{transform:scale(1.035)}
 
 /* REA-1606: avoid duplicate rules where a service block meets a major heading */
 .prose>.service-section:has(+h2){border-bottom:0;padding-bottom:0;margin-bottom:0}
+
+/* REA-1606: consistent subpage typography and section spacing */
+.sub-hero .eyebrow{font-family:Arial,Helvetica,sans-serif;line-height:1.4;letter-spacing:.12em}
+.prose .eyebrow,.business-row .eyebrow{font-family:Arial,Helvetica,sans-serif}
+.prose>h2,.prose .service-details h3,.business-row h2{word-break:normal;overflow-wrap:break-word}
+.prose .service-details section>.eyebrow{margin-bottom:var(--heading-gap)}
+.prose .service-details section>h3{margin-top:0;margin-bottom:14px;line-height:1.4}
+@media(max-width:650px){.prose>h2:not(:first-child){margin-top:36px}.prose>p.eyebrow+h2:not(:first-child){margin-top:0}.prose>p.eyebrow{margin-top:36px}}
