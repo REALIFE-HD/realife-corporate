@@ -43,7 +43,7 @@
 .prose .service-text h4{font-size:clamp(17px,2vw,20px);line-height:1.5;margin:28px 0 10px;padding-left:12px;border-left:2px solid var(--heading-rule)}
 .prose .service-text .service-list{margin-top:0}
 .prose .brand-intro{margin:24px 0 40px;padding:clamp(20px,4vw,32px)}
-.prose .brand-intro h4{margin:0 0 16px;font-size:clamp(17px,2vw,20px);line-height:1.5;overflow-wrap:anywhere}
+.prose .brand-intro h3{margin:0 0 16px;font-size:clamp(17px,2vw,20px);line-height:1.5;overflow-wrap:anywhere}
 .prose .brand-intro .brand-name{display:block;font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:8px;letter-spacing:.04em}
 .prose .brand-intro .brand-description{display:block;font-weight:600}
 .prose .brand-intro .button{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
