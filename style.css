@@ -251,3 +251,6 @@ a:hover .photo img{transform:scale(1.035)}
 .business-row .eyebrow{line-height:1.4;color:var(--muted)}
 .business-row h3,.business-row h2{margin-top:var(--heading-gap);font-size:clamp(24px,3vw,36px);line-height:1.4}
 @media(max-width:650px){.prose>h2:not(:first-child){padding-top:14px}.prose .service-details{gap:32px}.prose .service-details .service-photo{margin-bottom:16px}}
+
+/* REA-1606: avoid duplicate rules where a service block meets a major heading */
+.prose>.service-section:has(+h2){border-bottom:0;padding-bottom:0;margin-bottom:0}
