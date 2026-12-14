@@ -9,7 +9,7 @@
 .service-photo{margin:0 0 24px}
 .service-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
 
-.service-text h2{font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0 0 16px}
+.service-text h3{font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0 0 16px}
 .service-text p{margin:0 0 16px;line-height:1.8}
 
 .service-list{margin-top:24px}
@@ -27,17 +27,24 @@
 .quality-item strong{display:block;font-size:clamp(16px,2vw,20px);margin-bottom:8px}
 
 @media(max-width:640px){
-  .wrap{padding-inline:20px}
   .service-text p{line-height:1.8}
   .brand-intro{padding:20px}
   .brand-intro .button{display:block;width:100%;text-align:center}
   .quality-item{padding:20px}
 }
-@media(min-width:641px) and (max-width:1024px){
-  .wrap{padding-inline:24px}
-}
 @media(min-width:1025px){
-  .service-section{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .service-section>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
   .service-section .service-photo{margin:0}
   .brand-intro{margin-top:64px}
 }
+/* REA-1606: construction service rhythm */
+.prose .service-section{margin-top:32px;margin-bottom:0;padding-bottom:32px}
+.prose .service-text .service-title{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0 0 12px}
+.prose .service-text h4{font-size:clamp(17px,2vw,20px);line-height:1.5;margin:28px 0 10px;padding-left:12px;border-left:2px solid var(--heading-rule)}
+.prose .service-text .service-list{margin-top:0}
+.prose .brand-intro{margin:24px 0 40px;padding:clamp(20px,4vw,32px)}
+.prose .brand-intro h4{margin:0 0 16px;font-size:clamp(17px,2vw,20px);line-height:1.5;overflow-wrap:anywhere}
+.prose .brand-intro .brand-name{display:block;font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:8px;letter-spacing:.04em}
+.prose .brand-intro .brand-description{display:block;font-weight:600}
+.prose .brand-intro .button{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+@media(max-width:640px){.prose .service-photo{margin-bottom:20px}.prose .service-section{margin-top:24px;padding-bottom:28px}.quality-grid{grid-template-columns:minmax(0,1fr)}}
