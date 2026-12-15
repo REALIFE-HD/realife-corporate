@@ -233,7 +233,7 @@ a:hover .photo img{transform:scale(1.035)}
 .post-figure img{width:100%;height:auto}
 .post ol,.post ul:not(.insight-list){padding-left:1.4em;line-height:1.9}
 
-.aquafino{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif;letter-spacing:.04em}
+.aquafino{font-family:Arial,"Helvetica Neue",sans-serif;letter-spacing:.04em;white-space:nowrap}
 .corporate-inquiry { max-width: 720px; margin-bottom: 3rem; }
 .corporate-inquiry label { display: block; margin: 0 0 1.25rem; }
 .corporate-inquiry :is(input, select, textarea) {
