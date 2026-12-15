@@ -47,7 +47,7 @@ function newsRow(item){
   const date=fmtDate(item.publishedAt);
   const time=el("time",null,date);
   if(item.publishedAt)time.dateTime=item.publishedAt;
-  const arrow=el("span","news-arrow",ext?"↗":"→");arrow.setAttribute("aria-hidden","true");
+  const arrow=el("span","news-arrow","→");arrow.setAttribute("aria-hidden","true");
   a.append(time,el("span","news-category",item.category||"お知らせ"),el("span","news-title",item.title||"お知らせ"),arrow);
   li.append(a);return li;
 }
