@@ -1,5 +1,3 @@
-const categories = new Set(["建設事業", "ソリューション事業", "AIX事業", "業務提携", "その他"]);
-
 module.exports = async (req, res) => {
   const { TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, CRM_INTAKE_KEY, CRM_INTAKE_SECRET } = process.env;
   res.setHeader("Cache-Control", "no-store");
@@ -10,9 +8,9 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   if (!req.headers["content-type"]?.startsWith("application/json")) return res.status(415).end();
 
-  const { category, name, email, message, token, receipt } = req.body ?? {};
+  const { name, email, message, token, receipt } = req.body ?? {};
   const validText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
-  if (!categories.has(category) || !validText(name, 100) || !validText(email, 254) ||
+  if (!validText(name, 100) || !validText(email, 254) ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !validText(message, 3000) ||
       !validText(token, 2048) || !validText(receipt, 36) ||
       !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(receipt)) {
@@ -42,8 +40,8 @@ module.exports = async (req, res) => {
         purpose: "inquiry",
         name: name.trim(),
         email: email.trim(),
-        note_title: "【REALIFEコーポレート】" + category,
-        note_lines: ["受付元: REALIFEコーポレートサイト", "ご相談の種類: " + category, ...message.trim().split(/\r?\n/)],
+        note_title: "【REALIFEコーポレート】お問い合わせ",
+        note_lines: ["受付元: REALIFEコーポレートサイト", ...message.trim().split(/\r?\n/)],
       }),
       signal: AbortSignal.timeout(10000),
     });
