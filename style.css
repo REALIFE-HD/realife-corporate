@@ -234,3 +234,10 @@ a:hover .photo img{transform:scale(1.035)}
 .post ol,.post ul:not(.insight-list){padding-left:1.4em;line-height:1.9}
 
 .aquafino{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif;letter-spacing:.04em}
+.corporate-inquiry { max-width: 720px; margin-bottom: 3rem; }
+.corporate-inquiry label { display: block; margin: 0 0 1.25rem; }
+.corporate-inquiry :is(input, select, textarea) {
+  display: block; width: 100%; margin-top: .4rem; padding: .7rem;
+  border: 1px solid #777; background: #fff; color: #111; font: inherit;
+}
+.corporate-inquiry button:disabled { opacity: .55; cursor: default; }
