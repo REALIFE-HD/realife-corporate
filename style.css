@@ -273,3 +273,11 @@ a:hover .photo img{transform:scale(1.035)}
 .recruit-inquiry a{text-decoration:underline;text-underline-offset:.18em}
 .recruit-inquiry .recruit-mail-fallback{font-size:14px;overflow-wrap:anywhere}
 .recruit-inquiry button:disabled{opacity:.5;cursor:default}
+
+.hero-photo img,.hero-photo .hero-video{object-position:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.hero-video.is-playing{opacity:1}
+.hero-motion-toggle{position:absolute;left:var(--gutter);bottom:12px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #fff8;background:#111a;color:#fff;font:700 14px/1 Arial,sans-serif}
+.hero-motion-toggle[hidden]{display:none}
+.hero-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-video,.hero-motion-toggle{display:none}}
