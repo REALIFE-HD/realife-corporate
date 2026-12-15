@@ -8,9 +8,9 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   if (!req.headers["content-type"]?.startsWith("application/json")) return res.status(415).end();
 
-  const { company = "", name, email, message, token, receipt } = req.body ?? {};
+  const { company = "", name, email, phone = "", message, token, receipt } = req.body ?? {};
   const validText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
-  if (typeof company !== "string" || company.length > 150 || !validText(name, 100) || !validText(email, 254) ||
+  if (typeof company !== "string" || company.length > 150 || typeof phone !== "string" || phone.length > 32 || !validText(name, 100) || !validText(email, 254) ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !validText(message, 3000) ||
       !validText(token, 2048) || !validText(receipt, 36) ||
       !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(receipt)) {
@@ -40,6 +40,7 @@ module.exports = async (req, res) => {
         purpose: "inquiry",
         name: name.trim(),
         email: email.trim(),
+        ...(phone.trim() ? { phone: phone.trim() } : {}),
         note_title: "【REALIFEコーポレート】お問い合わせ",
         note_lines: ["受付元: REALIFEコーポレートサイト", ...(company.trim() ? ["会社名: " + company.trim()] : []), ...message.trim().split(/\r?\n/)],
       }),
