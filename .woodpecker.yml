@@ -1,0 +1,10 @@
+when:
+  - event: pull_request
+  - event: push
+    branch: main
+
+steps:
+  - name: seo-checks
+    image: python:3.12-slim-bookworm
+    commands:
+      - python3 scripts/check_seo.py
