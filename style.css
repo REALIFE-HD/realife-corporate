@@ -262,3 +262,6 @@ a:hover .photo img{transform:scale(1.035)}
 .prose .service-details section>.eyebrow{margin-bottom:var(--heading-gap)}
 .prose .service-details section>h3{margin-top:0;margin-bottom:14px;line-height:1.4}
 @media(max-width:650px){.prose>h2:not(:first-child){margin-top:36px}.prose>p.eyebrow+h2:not(:first-child){margin-top:0}.prose>p.eyebrow{margin-top:36px}}
+
+/* Keep the inspection camera and robotic arm in frame on narrow screens. */
+.sub-hero .aix-hero-image{object-position:63% center}
