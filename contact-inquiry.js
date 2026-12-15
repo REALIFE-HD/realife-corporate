@@ -2,6 +2,15 @@
   const form = document.querySelector(".corporate-inquiry");
   const button = form.querySelector("button");
   const status = document.querySelector("#inquiry-status");
+  const email = form.elements.email;
+  const confirmation = form.elements.emailConfirmation;
+  const validateEmail = () => {
+    const matches = email.value.trim() === confirmation.value.trim();
+    confirmation.setCustomValidity(!confirmation.value || matches ? "" : "メールアドレスが一致しません。");
+    return matches;
+  };
+  email.addEventListener("input", validateEmail);
+  confirmation.addEventListener("input", validateEmail);
   const endpoint = "/api/corporate-inquiry";
   let token;
   let widget;
@@ -32,15 +41,21 @@
     });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!validateEmail()) {
+        confirmation.reportValidity();
+        return;
+      }
       if (!token || sending) return;
       sending = true;
       button.disabled = true;
       status.textContent = "送信しています。";
       try {
+        const formData = new FormData(form);
+        formData.delete("emailConfirmation");
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), token, receipt }),
+          body: JSON.stringify({ ...Object.fromEntries(formData), token, receipt }),
         });
         if (!response.ok || !(await response.json()).received) throw new Error();
         status.textContent = "お問い合わせを受け付けました。";
