@@ -1,35 +1,59 @@
 {
   "framework": null,
-  "cleanUrls": false,
-  "headers": [
+  "functions": {
+    "api/public-content.js": {
+      "includeFiles": "{news.html,insights.html,sitemap.xml}"
+    }
+  },
+  "routes": [
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
     },
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
-      ]
-    }
-  ],
-  "redirects": [
+      "src": "/index\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
     {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "/news\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug"
+        }
+      ],
+      "dest": "/api/public-content?kind=news"
+    },
+    {
+      "src": "/insights\\.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug"
+        }
+      ],
+      "dest": "/api/public-content?kind=insights"
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "dest": "/api/public-content?kind=sitemap"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
