@@ -241,3 +241,6 @@ a:hover .photo img{transform:scale(1.035)}
   border: 1px solid #777; background: #fff; color: #111; font: inherit;
 }
 .corporate-inquiry button:disabled { opacity: .55; cursor: default; }
+
+.company-lead { font-family: "Noto Serif JP", "Yu Mincho", serif; line-break: strict; text-wrap: pretty; }
+.company-lead span { white-space: nowrap; }
