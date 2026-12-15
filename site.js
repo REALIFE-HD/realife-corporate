@@ -31,7 +31,10 @@ function setMeta(title,description,image){
   set('meta[property="og:image"]',["property","og:image"],image);
   let c=document.head.querySelector('link[rel="canonical"]');
   if(!c){c=document.createElement("link");c.rel="canonical";document.head.append(c);}
-  c.href=location.origin+location.pathname+location.search;
+  const canonical = new URL(location.pathname, "https://realife-corporate.vercel.app");
+  const slug = new URLSearchParams(location.search).get("slug");
+  if (slug) canonical.searchParams.set("slug", slug);
+  c.href = canonical.href;
 }
 function renderFilter(nav,categories,current,base){
   if(!nav) return;
