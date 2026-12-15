@@ -242,5 +242,5 @@ a:hover .photo img{transform:scale(1.035)}
 }
 .corporate-inquiry button:disabled { opacity: .55; cursor: default; }
 
-.company-lead { font-family: "Noto Serif JP", "Yu Mincho", serif; line-break: strict; text-wrap: pretty; }
-.company-lead span { white-space: nowrap; }
+@font-face { font-family: "Shippori Mincho"; src: url("assets/fonts/ShipporiMincho-company.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.company-lead { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 400; font-variant-numeric: lining-nums; font-feature-settings: normal; }
