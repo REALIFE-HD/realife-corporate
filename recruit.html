@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://realife-corporate.vercel.app/assets/recruit.webp">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<script src="recruit-inquiry.js" defer></script>
 
 <script defer src="/analytics.js"></script>
 <link rel="canonical" href="https://realife-corporate.vercel.app/recruit.html">
@@ -42,8 +43,19 @@
 <p>ソリューション、AIX、建設の各事業では、企業の経営や業務を支える仕事、新しい事業を企画し形にする仕事、現場の課題に向き合う仕事など、幅広い領域に関わります。入社後も、学びと改善を重ねながら、自らの力を広げていくことを期待しています。</p>
 <h2>求める人物像</h2>
 <dl><dt>挑戦｜常識にとらわれない人</dt><dd>学びと変革を重ね、新しい可能性を切り拓こうとする人。</dd><dt>共創｜強みを掛け合わせられる人</dt><dd>多様な専門性を尊重し、周囲と共に価値を生み出せる人。</dd><dt>成果｜結果で価値を示せる人</dt><dd>顧客と社会にとって意味のある成果を追求できる人。</dd></dl>
-<h2>採用に関するお問い合わせ</h2><p>募集状況や応募方法については、お問い合わせください。</p>
-<a class="button" href="contact.html#recruit-inquiry">採用のお問い合わせはこちら<span aria-hidden="true">→</span></a></div>
+<h2 id="recruit-inquiry">採用のお問い合わせはこちら</h2>
+<p>募集状況や応募方法について、以下の項目をご入力ください。メールアプリが開いたら、内容を確認して送信してください。</p>
+<form class="recruit-inquiry" method="post">
+  <label for="recruit-name">お名前</label>
+  <input id="recruit-name" name="name" autocomplete="name" required maxlength="80">
+  <label for="recruit-email">メールアドレス</label>
+  <input id="recruit-email" name="email" type="email" autocomplete="email" required maxlength="254">
+  <label for="recruit-message">お問い合わせ内容</label>
+  <textarea id="recruit-message" name="message" rows="5" required maxlength="400"></textarea>
+  <p><a href="privacy.html">プライバシーポリシー</a></p>
+  <button type="submit" class="button" disabled>メールを作成する<span aria-hidden="true">→</span></button>
+  <p class="recruit-mail-fallback">メールアプリが開かない場合は、<a class="recruit-mail-link" href="mailto:info@realife-biz.com?subject=%E3%80%90%E6%8E%A1%E7%94%A8%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">info@realife-biz.com</a> へ直接お問い合わせください。</p>
+</form></div>
 </main>
 <footer class="footer"><div class="wrap">
 <a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ">REALIFE CORPORATION</a><p>TRANSFORM THE FUTURE</p><p>合同会社REALIFE</p>
