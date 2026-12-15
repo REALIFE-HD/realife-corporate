@@ -8,9 +8,9 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   if (!req.headers["content-type"]?.startsWith("application/json")) return res.status(415).end();
 
-  const { name, email, message, token, receipt } = req.body ?? {};
+  const { company = "", name, email, message, token, receipt } = req.body ?? {};
   const validText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
-  if (!validText(name, 100) || !validText(email, 254) ||
+  if (typeof company !== "string" || company.length > 150 || !validText(name, 100) || !validText(email, 254) ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !validText(message, 3000) ||
       !validText(token, 2048) || !validText(receipt, 36) ||
       !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(receipt)) {
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
         name: name.trim(),
         email: email.trim(),
         note_title: "【REALIFEコーポレート】お問い合わせ",
-        note_lines: ["受付元: REALIFEコーポレートサイト", ...message.trim().split(/\r?\n/)],
+        note_lines: ["受付元: REALIFEコーポレートサイト", ...(company.trim() ? ["会社名: " + company.trim()] : []), ...message.trim().split(/\r?\n/)],
       }),
       signal: AbortSignal.timeout(10000),
     });
