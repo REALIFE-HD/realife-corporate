@@ -516,3 +516,22 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .post-thumb{display:block;height:auto;border-radius:16px}
 .post h2{margin-top:40px}
 .post h2:first-of-type{margin-top:8px}
+
+/* article page: warmer, easier to scan */
+.post{counter-reset:sec}
+.post>.eyebrow{margin:0 0 10px}
+.post>p:not(.eyebrow):not(.post-meta):not(.post-note):first-of-type{font-size:1.06em}
+.post h2{counter-increment:sec;margin:64px 0 20px;padding:14px 18px 14px 18px;background:var(--pale);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;font-size:clamp(21px,2.6vw,26px);line-height:1.5}
+.post h2::before{content:counter(sec,decimal-leading-zero);display:block;margin-bottom:2px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--accent)}
+.post h3{margin:36px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent-soft);font-size:clamp(18px,2.2vw,21px);color:var(--ink)}
+.post-list{list-style:none;margin:16px 0;padding:18px 22px;background:var(--pale);border-radius:12px;line-height:1.9}
+.post-list li{position:relative;padding:3px 0 3px 26px}
+ul.post-list li::before{content:"";position:absolute;left:4px;top:.85em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+ol.post-list{counter-reset:n}
+ol.post-list li{counter-increment:n}
+ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.post-note{margin:20px 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.post-thumb{box-shadow:0 10px 30px rgba(0,128,217,.14)}
+.post-photo{margin:24px 0;text-align:center}
+.post-photo img{display:inline-block;max-width:100%;height:auto;border-radius:16px}
+.post-photo.is-cutout img,.post-photo img[src*="640x640"]{max-width:320px;padding:16px 16px 0;background:linear-gradient(180deg,var(--pale),var(--accent-soft))}

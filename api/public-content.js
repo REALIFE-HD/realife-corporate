@@ -50,6 +50,26 @@ function imageUrl(value) {
   return image.href;
 }
 
+function lines(raw) {
+  const out = [];
+  let list = null;
+  const close = () => { if (list) out.push("</" + list + ">"); list = null; };
+  for (const line of raw.split(/\r?\n/)) {
+    const bullet = line.match(/^\s*[・･]\s*(.+)$/);
+    const number = line.match(/^\s*\d+[.．]\s*(.+)$/);
+    const kind = bullet ? "ul" : number ? "ol" : "";
+    if (kind) {
+      if (list !== kind) { close(); out.push("<" + kind + ' class="post-list">'); list = kind; }
+      out.push("<li>" + escape((bullet || number)[1].trim()) + "</li>");
+    } else if (line.trim()) {
+      close();
+      out.push("<p>" + escape(line.trim()) + "</p>");
+    }
+  }
+  close();
+  return out.join("");
+}
+
 function paragraphs(body) {
   return text(body).split(/\r?\n\s*\r?\n/).filter((paragraph) => paragraph.trim())
     .map((paragraph) => {
@@ -57,9 +77,17 @@ function paragraphs(body) {
       if (/^■\s*/.test(trimmed)) return "<h2>" + escape(trimmed.replace(/^■\s*/, "")) + "</h2>";
       if (/^▼\s*/.test(trimmed)) {
         const [heading, ...rest] = trimmed.replace(/^▼\s*/, "").split(/\r?\n/);
-        return "<h3>" + escape(heading) + "</h3>" + (rest.join("\n").trim() ? "<p>" + escape(rest.join("\n").trim()).replace(/\r?\n/g, "<br>") + "</p>" : "");
+        return "<h3>" + escape(heading) + "</h3>" + lines(rest.join("\n"));
       }
-      return "<p>" + escape(trimmed).replace(/\r?\n/g, "<br>") + "</p>";
+      const figure = trimmed.match(/^◇\s*(\S+)(?:\s*\|\s*(.*))?$/);
+      if (figure) {
+        const src = imageUrl(figure[1]);
+        const alt = (figure[2] || "").trim();
+        if (src) return '<figure class="post-figure post-photo"><img src="' + escape(src) + '" alt="' + escape(alt) + '" loading="lazy"></figure>';
+        return "";
+      }
+      if (/^※/.test(trimmed)) return '<p class="post-note">' + escape(trimmed).replace(/\r?\n/g, "<br>") + "</p>";
+      return lines(trimmed);
     }).join("");
 }
 
