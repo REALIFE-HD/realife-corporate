@@ -481,3 +481,20 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 
 /* company hero keeps a lighter overlay so the photo stays natural */
 .company-sub-hero::after{background:linear-gradient(180deg,rgba(0,128,217,0) 30%,rgba(6,30,60,.62) 100%)}
+
+/* INSIGHTS on the top page: card grid */
+.insights-section>div.insight-cards-wrap{max-width:none}
+.insight-cards{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.insight-cards a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.insight-cards a:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,128,217,.14)}
+.insight-cards .card-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#0080d9 0%,#5bb8f0 100%);overflow:hidden}
+.insight-cards .card-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.insight-cards a:hover .card-thumb img{transform:scale(1.04)}
+.insight-cards .card-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px;flex:1}
+.insight-cards .card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}
+.insight-cards time{font-family:var(--sans);font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--accent)}
+.insight-cards strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--sans);font-weight:800;font-size:18px;line-height:1.6;color:var(--ink)}
+.insight-cards a:hover strong{color:var(--accent)}
+.insight-cards .card-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:14px;line-height:1.9;color:var(--text)}
+@media (max-width:1000px){.insight-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.insight-cards{grid-template-columns:1fr;gap:20px}.insight-cards .card-body{padding:18px 20px 22px}}
