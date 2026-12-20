@@ -507,3 +507,5 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .brand-intro .brand-logo{display:block;width:min(100%,320px);height:auto;margin:0 0 14px;border-radius:12px}
 /* AQUAFINO brand name: keep on one line on narrow screens */
 .prose .brand-intro .brand-name{font-size:clamp(18px,4.8vw,36px);white-space:nowrap}
+/* header/menu logo: 44px tap target without changing its look */
+.header .brand,.nav-head .brand{display:inline-flex;align-items:center;min-height:44px}
