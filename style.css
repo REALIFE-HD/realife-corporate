@@ -103,8 +103,8 @@ dialog nav a:hover strong{color:var(--accent)}
 /* ---------- Buttons ---------- */
 .button{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;max-width:100%;min-height:56px;padding:8px 26px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:.1em;margin-top:28px;transition:background .3s,color .3s,border-color .3s}
 .button:hover:not(:disabled){background:var(--ink);color:#fff}
-.button span{transition:transform .3s}
-.button:hover span{transform:translateX(5px)}
+.button span[aria-hidden="true"]{transition:transform .3s}
+.button:hover span[aria-hidden="true"]{transform:translateX(5px)}
 .button:disabled{opacity:.5}
 
 /* ---------- News ---------- */
@@ -366,8 +366,8 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 /* pill buttons with circular arrow */
 .button{gap:18px;padding:8px 10px 8px 30px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;letter-spacing:.06em}
 .button:hover:not(:disabled){background:#006bb8;color:#fff}
-.button span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--accent);font-size:15px}
-.button:hover span{transform:translateX(3px)}
+.button span[aria-hidden="true"]{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--accent);font-size:15px}
+.button:hover span[aria-hidden="true"]{transform:translateX(3px)}
 
 /* news */
 .news-category{border:0;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 14px;font-weight:700}
@@ -498,3 +498,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .insight-cards .card-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:14px;line-height:1.9;color:var(--text)}
 @media (max-width:1000px){.insight-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.insight-cards{grid-template-columns:1fr;gap:20px}.insight-cards .card-body{padding:18px 20px 22px}}
+
+/* review fixes: no orphan character in the privacy link, larger footer tap targets on mobile */
+.prose a[href="privacy.html"]{white-space:nowrap}
+@media (max-width:850px){.footer .brand,.legal a{display:inline-flex;align-items:center;min-height:44px}}
