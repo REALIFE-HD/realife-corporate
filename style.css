@@ -288,7 +288,8 @@ dialog nav a:hover strong{color:var(--accent)}
   .hero{min-height:clamp(460px,78svh,680px)}
   .hero h1{font-size:clamp(48px,14vw,76px)}
   .hero p{letter-spacing:.14em}
-  .scroll{display:none}
+  .scroll{right:14px;font-size:11px;letter-spacing:.24em}
+  .scroll span{height:48px}
   .section-heading h2{font-size:clamp(40px,12vw,54px)}
   .news-section,.philosophy-layout,.business-row,.company-grid{grid-template-columns:1fr;gap:28px}
   .news-list a{grid-template-columns:max-content minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
@@ -535,3 +536,9 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .post-photo{margin:24px 0;text-align:center}
 .post-photo img{display:inline-block;max-width:100%;height:auto;border-radius:16px}
 .post-photo.is-cutout img,.post-photo img[src*="640x640"]{max-width:320px;padding:16px 16px 0;background:linear-gradient(180deg,var(--pale),var(--accent-soft))}
+
+/* back-to-top: keep it out of the reading column on phones */
+@media (max-width:850px){
+  .to-top{width:44px;height:44px;right:10px;bottom:12px;font-size:0;letter-spacing:0;background:rgba(0,128,217,.78);box-shadow:0 4px 12px rgba(0,60,110,.18)}
+  .to-top span{font-size:18px}
+}
