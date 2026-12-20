@@ -121,3 +121,13 @@ async function loadInsights(){
 }
 loadNews();
 loadInsights();
+
+/* back-to-top button */
+(function(){
+  const a=document.createElement("a");
+  a.className="to-top";a.href="#main";a.setAttribute("aria-label","ページの先頭へ戻る");
+  a.innerHTML='<span aria-hidden="true">↑</span>Page top';
+  document.body.append(a);
+  const toggle=()=>a.classList.toggle("is-visible",window.scrollY>600);
+  addEventListener("scroll",toggle,{passive:true});toggle();
+})();
