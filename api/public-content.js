@@ -185,7 +185,13 @@ function renderPost(template, item, kind, group, related) {
   const thumbnail = image ? '<img class="post-thumb" src="' + escape(image) + '" alt="' + escape(item.imageAlt) + '">' : "";
   const links = related.length ? '<h2>関連記事</h2><ul class="insight-list">' + related.map((post) =>
     '<li><a href="' + escape(detailPath(kind, post.slug)) + '">' + escape(post.title) + '</a></li>').join("") + "</ul>" : "";
-  const body = metadata + thumbnail + renderBody(item.blocks, item.body) + links + backLink(kind, group.label);
+  let bodyText = item.body;
+  let eyebrow = "";
+  if (!Array.isArray(item.blocks) && typeof bodyText === "string") {
+    const m = bodyText.match(/^\s*◆\s*([^\r\n]{1,60})\s*(?:\r?\n|$)/);
+    if (m) { eyebrow = '<p class="eyebrow">' + escape(m[1].trim()) + "</p>"; bodyText = bodyText.slice(m[0].length); }
+  }
+  const body = eyebrow + metadata + thumbnail + renderBody(item.blocks, bodyText) + links + backLink(kind, group.label);
   return pageHtml(template, item.title, description, url, image || origin + "/assets/city.webp", schema, body, isNoindex(item), text(item.seoTitle).trim() || item.title);
 }
 
