@@ -512,3 +512,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 /* photo cards: drop the loose full-width blue rule above each card */
 .service-details section{border-top:0;padding-top:0}
 .service-details section>img,.service-details section>figure{margin-top:0}
+/* article page: show the whole thumbnail instead of a squashed band */
+.post-thumb{display:block;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.post h2{margin-top:40px}
+.post h2:first-of-type{margin-top:8px}

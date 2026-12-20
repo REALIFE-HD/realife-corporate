@@ -9,7 +9,7 @@ const groups = {
   insights: { filter: '_type == "article" && (!defined(siteKey) || siteKey == "corporate")', label: "記事", type: "Article" },
 };
 const commonFields = 'title, seoTitle, seoDescription, noindex, seoNoIndex, publishedAt, "updatedAt": _updatedAt, category, "slug": slug.current, externalUrl';
-const articleFields = '"excerpt": summary, "author": select(defined(author->name) => author->name, author), "image": thumbnail.asset->url, "imageAlt": thumbnail.alt, "blocks": body[]{..., _type == "image" => {"url": asset->url, alt}}';
+const articleFields = '"excerpt": summary, "author": select(defined(author->name) => author->name, author), "image": thumbnail.asset->url, "imageAlt": thumbnail.alt, body, "blocks": body[]{..., _type == "image" => {"url": asset->url, alt}}';
 
 const readTemplate = (filename) => readFile(path.join(__dirname, "..", filename), "utf8");
 const text = (value) => typeof value === "string" ? value : "";
@@ -52,7 +52,15 @@ function imageUrl(value) {
 
 function paragraphs(body) {
   return text(body).split(/\r?\n\s*\r?\n/).filter((paragraph) => paragraph.trim())
-    .map((paragraph) => "<p>" + escape(paragraph) + "</p>").join("");
+    .map((paragraph) => {
+      const trimmed = paragraph.trim();
+      if (/^■\s*/.test(trimmed)) return "<h2>" + escape(trimmed.replace(/^■\s*/, "")) + "</h2>";
+      if (/^▼\s*/.test(trimmed)) {
+        const [heading, ...rest] = trimmed.replace(/^▼\s*/, "").split(/\r?\n/);
+        return "<h3>" + escape(heading) + "</h3>" + (rest.join("\n").trim() ? "<p>" + escape(rest.join("\n").trim()).replace(/\r?\n/g, "<br>") + "</p>" : "");
+      }
+      return "<p>" + escape(trimmed).replace(/\r?\n/g, "<br>") + "</p>";
+    }).join("");
 }
 
 function spans(block) {
