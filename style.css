@@ -233,7 +233,7 @@ a:hover .photo img{transform:scale(1.035)}
 .post-figure img{width:100%;height:auto}
 .post ol,.post ul:not(.insight-list){padding-left:1.4em;line-height:1.9}
 
-.aquafino{font-family:Arial,Helvetica,sans-serif;font-weight:600;letter-spacing:.04em}
+.aquafino{font-family:Arial,Helvetica,sans-serif;font-weight:600;letter-spacing:.04em;white-space:nowrap}
 
 /* REA-1606: shared editorial heading hierarchy (page content only) */
 :root{--heading-gap:8px;--heading-section-gap:clamp(36px,5vw,64px);--heading-rule:#999}
@@ -281,3 +281,14 @@ a:hover .photo img{transform:scale(1.035)}
 .hero-motion-toggle[hidden]{display:none}
 .hero-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hero-video,.hero-motion-toggle{display:none}}
+
+.corporate-inquiry { max-width: 720px; margin-bottom: 3rem; }
+.corporate-inquiry label { display: block; margin: 0 0 1.25rem; }
+.corporate-inquiry :is(input, select, textarea) {
+  display: block; width: 100%; margin-top: .4rem; padding: .7rem;
+  border: 1px solid #777; background: #fff; color: #111; font: inherit;
+}
+.corporate-inquiry button:disabled { opacity: .55; cursor: default; }
+
+@font-face { font-family: "Shippori Mincho"; src: url("assets/fonts/ShipporiMincho-company.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.company-lead { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 400; font-variant-numeric: lining-nums; font-feature-settings: normal; }
