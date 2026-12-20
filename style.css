@@ -502,3 +502,8 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 /* review fixes: no orphan character in the privacy link, larger footer tap targets on mobile */
 .prose a[href="privacy.html"]{white-space:nowrap}
 @media (max-width:850px){.footer .brand,.legal a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* AQUAFINO logo in the brand intro box */
+.brand-intro .brand-logo{display:block;width:min(100%,320px);height:auto;margin:0 0 14px;border-radius:12px}
+/* AQUAFINO brand name: keep on one line on narrow screens */
+.prose .brand-intro .brand-name{font-size:clamp(18px,4.8vw,36px);white-space:nowrap}
