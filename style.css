@@ -233,7 +233,55 @@ a:hover .photo img{transform:scale(1.035)}
 .post-figure img{width:100%;height:auto}
 .post ol,.post ul:not(.insight-list){padding-left:1.4em;line-height:1.9}
 
-.aquafino{font-family:Arial,"Helvetica Neue",sans-serif;letter-spacing:.04em;white-space:nowrap}
+.aquafino{font-family:Arial,Helvetica,sans-serif;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+
+/* REA-1606: shared editorial heading hierarchy (page content only) */
+:root{--heading-gap:8px;--heading-section-gap:clamp(36px,5vw,64px);--heading-rule:#999}
+.prose h2,.prose h3,.business-row h3,.section-heading h2{line-height:1.4;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.prose h2{font-size:clamp(23px,3vw,33px);font-weight:700;margin-bottom:14px}
+.prose>h2:not(:first-child){margin-top:var(--heading-section-gap);padding-top:18px;border-top:1px solid var(--line)}
+.prose>p.eyebrow{margin-top:var(--heading-section-gap);margin-bottom:var(--heading-gap);font-size:12px;line-height:1.4;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+.prose>p.eyebrow+h2:not(:first-child){margin-top:0;padding-top:0;border-top:0}
+.prose .eyebrow+h2,.prose .eyebrow+h3{margin-top:0}
+.prose h3{font-size:clamp(18px,2.2vw,23px);font-weight:700;line-height:1.5}
+.prose .service-details section .eyebrow,.prose .service-text .eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.4;letter-spacing:.12em;color:var(--muted);margin:0 0 var(--heading-gap);font-weight:700}
+.prose .service-details section .eyebrow::before,.prose .service-text .eyebrow::before{content:"";width:20px;height:1px;background:var(--heading-rule);flex:none}
+.prose .service-details section h2,.prose .service-details section h3{margin:0 0 12px;font-size:clamp(21px,2.6vw,27px)}
+.prose .service-details .service-photo{margin-bottom:20px}
+.business-row .eyebrow{line-height:1.4;color:var(--muted)}
+.business-row h3,.business-row h2{margin-top:var(--heading-gap);font-size:clamp(24px,3vw,36px);line-height:1.4}
+@media(max-width:650px){.prose>h2:not(:first-child){padding-top:14px}.prose .service-details{gap:32px}.prose .service-details .service-photo{margin-bottom:16px}}
+
+/* REA-1606: avoid duplicate rules where a service block meets a major heading */
+.prose>.service-section:has(+h2){border-bottom:0;padding-bottom:0;margin-bottom:0}
+
+/* REA-1606: consistent subpage typography and section spacing */
+.sub-hero .eyebrow{font-family:Arial,Helvetica,sans-serif;line-height:1.4;letter-spacing:.12em}
+.prose .eyebrow,.business-row .eyebrow{font-family:Arial,Helvetica,sans-serif}
+.prose>h2,.prose .service-details h3,.business-row h2{word-break:normal;overflow-wrap:break-word}
+.prose .service-details section>.eyebrow{margin-bottom:var(--heading-gap)}
+.prose .service-details section>h3{margin-top:0;margin-bottom:14px;line-height:1.4}
+@media(max-width:650px){.prose>h2:not(:first-child){margin-top:36px}.prose>p.eyebrow+h2:not(:first-child){margin-top:0}.prose>p.eyebrow{margin-top:36px}}
+
+/* Keep the inspection camera and robotic arm in frame on narrow screens. */
+.sub-hero .aix-hero-image{object-position:63% center}
+
+.recruit-inquiry{max-width:640px;margin-top:24px}
+.recruit-inquiry label{display:block;margin:16px 0 6px;font-weight:600}
+.recruit-inquiry :is(input,textarea){display:block;width:100%;padding:10px 12px;border:1px solid var(--muted);background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.recruit-inquiry textarea{resize:vertical}
+.recruit-inquiry a{text-decoration:underline;text-underline-offset:.18em}
+.recruit-inquiry .recruit-mail-fallback{font-size:14px;overflow-wrap:anywhere}
+.recruit-inquiry button:disabled{opacity:.5;cursor:default}
+
+.hero-photo img,.hero-photo .hero-video{object-position:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.hero-video.is-playing{opacity:1}
+.hero-motion-toggle{position:absolute;left:var(--gutter);bottom:12px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #fff8;background:#111a;color:#fff;font:700 14px/1 Arial,sans-serif}
+.hero-motion-toggle[hidden]{display:none}
+.hero-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero-video,.hero-motion-toggle{display:none}}
+
 .corporate-inquiry { max-width: 720px; margin-bottom: 3rem; }
 .corporate-inquiry label { display: block; margin: 0 0 1.25rem; }
 .corporate-inquiry :is(input, select, textarea) {
