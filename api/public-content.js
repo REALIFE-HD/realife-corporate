@@ -50,6 +50,20 @@ function imageUrl(value) {
   return image.href;
 }
 
+function paragraphText(value) {
+  const parts = [];
+  let cursor = 0;
+  for (const match of value.matchAll(/\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    const href = safeUrl(match[2], ["https:", "http:"]);
+    if (!href) continue;
+    parts.push(escape(value.slice(cursor, match.index)),
+      '<a href="' + escape(href) + '" rel="noopener">' + escape(match[1]) + "</a>");
+    cursor = match.index + match[0].length;
+  }
+  parts.push(escape(value.slice(cursor)));
+  return parts.join("");
+}
+
 function lines(raw) {
   const out = [];
   let list = null;
@@ -63,7 +77,7 @@ function lines(raw) {
       out.push("<li>" + escape((bullet || number)[1].trim()) + "</li>");
     } else if (line.trim()) {
       close();
-      out.push("<p>" + escape(line.trim()) + "</p>");
+      out.push("<p>" + paragraphText(line.trim()) + "</p>");
     }
   }
   close();
