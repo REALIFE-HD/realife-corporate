@@ -288,8 +288,8 @@ dialog nav a:hover strong{color:var(--accent)}
   .hero{min-height:clamp(460px,78svh,680px)}
   .hero h1{font-size:clamp(48px,14vw,76px)}
   .hero p{letter-spacing:.14em}
-  .scroll{right:14px;bottom:18px;display:flex;flex-direction:row;align-items:center;gap:8px;font-size:11px;line-height:1;letter-spacing:.24em}
-  .scroll span{flex:none;height:38px}
+  .scroll{right:var(--gutter);bottom:18px;display:flex;flex-direction:row;align-items:center;gap:10px;writing-mode:horizontal-tb;font-size:11px;line-height:1;letter-spacing:.24em}
+  .scroll span{flex:none;width:38px;height:1px;background:linear-gradient(90deg,#fff,#fff0)}
   .section-heading h2{font-size:clamp(40px,12vw,54px)}
   .news-section,.philosophy-layout,.business-row,.company-grid{grid-template-columns:1fr;gap:28px}
   .news-list a{grid-template-columns:max-content minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
@@ -315,6 +315,7 @@ dialog nav a:hover strong{color:var(--accent)}
   .brand-intro .button{display:block;width:100%;text-align:center}
 }
 @media(max-width:600px){
+  .footer .brand{font-size:clamp(20px,6.4vw,26px);letter-spacing:.05em}
   .footer nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
   .footer nav a{display:flex;align-items:center;min-height:44px}
   .legal{gap:10px}
@@ -473,6 +474,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 /* back-to-top (round, bottom right) */
 .to-top{position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);z-index:2;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(0,128,217,.92);color:#fff;font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.06em;line-height:1.3;text-align:center;box-shadow:0 6px 20px rgba(0,80,150,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility .3s}
 .to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.to-top.is-at-footer{opacity:0;visibility:hidden;transform:translateY(8px)}
 .to-top:hover{background:var(--ink)}
 .to-top span{display:block;font-size:16px;line-height:1}
 

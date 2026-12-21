@@ -143,4 +143,8 @@ loadInsights();
   document.body.append(a);
   const toggle=()=>a.classList.toggle("is-visible",window.scrollY>600);
   addEventListener("scroll",toggle,{passive:true});toggle();
+  const footer=document.querySelector(".footer");
+  if(footer&&"IntersectionObserver" in window){
+    new IntersectionObserver(([entry])=>a.classList.toggle("is-at-footer",entry.isIntersecting)).observe(footer);
+  }
 })();
