@@ -543,11 +543,11 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 
 .insight-detail>.wrap{max-width:800px}
 .insight-detail>.prose{padding-top:clamp(14px,2vw,26px)}
-.insight-detail .post h1{padding:clamp(16px,3vw,32px);border-top:5px solid #356d8b;background:#b7d7e9;font-size:clamp(27px,4vw,46px);font-weight:800;line-height:1.32;letter-spacing:.015em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+.insight-detail .post h1{font-size:clamp(27px,4vw,46px);font-weight:800;line-height:1.32;letter-spacing:.015em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
 .insight-detail .post-meta{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
 .insight-detail .post-thumb{margin:20px 0 clamp(20px,3vw,32px);border-radius:8px;box-shadow:none}
-.insight-detail .post h2{margin:clamp(28px,5vw,48px) 0 14px;padding:clamp(10px,2vw,18px) clamp(14px,2.5vw,24px);border:0;border-block:2px dotted #356d8b;border-radius:0;background:var(--accent-soft)}
-.insight-detail .post h3{margin:24px 0 8px;padding:10px clamp(14px,2.5vw,24px);border:0;border-radius:10px;background:var(--accent-soft)}
+.insight-detail .post h2{margin:clamp(28px,5vw,48px) 0 14px;padding:0 0 0 12px;border:0;border-inline-start:4px solid var(--accent);border-radius:0;background:none}
+.insight-detail .post h3{margin:24px 0 8px;padding:0;border:0}
 .insight-detail .post h4{margin:20px 0 8px;padding:6px 0 6px 12px;border-inline-start:4px solid var(--accent-soft);font-size:16px;line-height:1.5;color:var(--ink)}
 .insight-detail .post .post-list{margin:12px 0;padding:0 0 0 1.45em;background:none;list-style:revert}
 .insight-detail .post-list li{padding:0}
