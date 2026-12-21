@@ -219,8 +219,15 @@ function renderPost(template, item, kind, group, related) {
     const m = bodyText.match(/^\s*◆\s*([^\r\n]{1,60})\s*(?:\r?\n|$)/);
     if (m) { eyebrow = '<p class="eyebrow">' + escape(m[1].trim()) + "</p>"; bodyText = bodyText.slice(m[0].length); }
   }
-  const body = eyebrow + metadata + thumbnail + renderBody(item.blocks, bodyText) + links + backLink(kind, group.label);
-  return pageHtml(template, item.title, description, url, image || origin + "/assets/city.webp", schema, body, isNoindex(item), text(item.seoTitle).trim() || item.title);
+  const isInsight = kind === "insights";
+  const intro = isInsight
+    ? "<h1>" + escape(item.title) + "</h1>" + metadata + thumbnail + eyebrow
+    : eyebrow + metadata + thumbnail;
+  const body = intro + renderBody(item.blocks, bodyText) + links + backLink(kind, group.label);
+  const layout = isInsight
+    ? template.replace(/<main id="main">\s*<header class="sub-hero">[\s\S]*?<\/header>/, '<main id="main" class="insight-detail">')
+    : template;
+  return pageHtml(layout, item.title, description, url, image || origin + "/assets/city.webp", schema, body, isNoindex(item), text(item.seoTitle).trim() || item.title);
 }
 
 async function sitemap(res) {

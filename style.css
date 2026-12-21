@@ -541,6 +541,18 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .post-photo img{display:inline-block;max-width:100%;height:auto;border-radius:16px}
 .post-photo.is-cutout img,.post-photo img[src*="640x640"]{max-width:320px;padding:16px 16px 0;background:linear-gradient(180deg,var(--pale),var(--accent-soft))}
 
+.insight-detail>.wrap{max-width:800px}
+.insight-detail>.prose{padding-top:clamp(14px,2vw,26px)}
+.insight-detail .post h1{font-size:clamp(27px,4vw,46px);font-weight:800;line-height:1.32;letter-spacing:.015em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+.insight-detail .post-meta{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
+.insight-detail .post-thumb{margin:20px 0 clamp(20px,3vw,32px);border-radius:8px;box-shadow:none}
+.insight-detail .post h2{margin:clamp(28px,5vw,48px) 0 12px;padding:0;border:0;border-radius:0;background:none}
+.insight-detail .post h3{margin:24px 0 8px;padding:0;border:0}
+.insight-detail .post .post-list{margin:12px 0;padding:0 0 0 1.45em;background:none;list-style:revert}
+.insight-detail .post-list li{padding:0}
+.insight-detail .post-list li::before{content:none}
+.insight-detail .post-note{padding:0;border:0;background:none}
+
 /* back-to-top: keep it out of the reading column on phones */
 @media (max-width:850px){
   .to-top{width:44px;height:44px;right:10px;bottom:12px;font-size:0;letter-spacing:0;background:rgba(0,128,217,.78);box-shadow:0 4px 12px rgba(0,60,110,.18)}
