@@ -195,6 +195,8 @@ a:hover .photo img{transform:scale(1.035)}
 }
 .service-photo{margin:0 0 14px}
 .service-photo img{width:100%;aspect-ratio:1.65;object-fit:cover}
+.service-details #bpo{grid-column:1/-1}
+.service-photo img[src*="bpo-service"]{height:auto;aspect-ratio:auto}
 .prose>h2:first-child{text-wrap:balance}
 .service-photo img[src*="aix-"]{aspect-ratio:1.4;object-position:center 42%}
 
