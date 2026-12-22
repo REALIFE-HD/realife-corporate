@@ -652,3 +652,7 @@ dialog[open] nav a:nth-child(1){animation-delay:.06s}dialog[open] nav a:nth-chil
 a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
 
 @media (max-width:850px){.menu{min-height:44px;min-width:44px}}
+
+.inquiry-frame { display: block; width: 100%; max-width: 720px; height: 760px; border: 0; }
+.service-details #bpo{grid-column:1/-1}
+.service-photo img[src*="bpo-service"]{height:auto;aspect-ratio:auto}
