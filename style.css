@@ -572,3 +572,8 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .hero p,.footer .brand{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
 .hero p{font-weight:600}
 .footer .brand{font-weight:700}
+
+/* hero/footer headline size: smaller relative to screen */
+.hero h1{font-size:clamp(30px,min(6.2vw,15svh),96px);font-weight:600}
+.footer p:first-of-type{font-size:clamp(26px,4.6vw,60px)}
+@media (max-width:850px){.hero h1{font-size:clamp(28px,min(8.6vw,14svh),56px)}}
