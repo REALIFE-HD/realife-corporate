@@ -564,3 +564,6 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 /* header logo image */
 .header .brand img,.nav-head .brand img{display:block;width:auto;height:34px}
 @media (max-width:850px){.header .brand img,.nav-head .brand img{height:28px}}
+
+/* hero title: serif (Mincho) */
+.hero h1{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;font-weight:700;letter-spacing:.03em}
