@@ -626,14 +626,6 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .marquee-track span{flex:none;padding-right:clamp(28px,5vw,72px);font-family:var(--display);font-weight:500;letter-spacing:.06em;font-size:clamp(36px,8vw,104px);line-height:1;color:transparent;-webkit-text-stroke:1px #9fc4e6;white-space:nowrap}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-/* facts strip (count-up) */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin:clamp(28px,4vw,48px) 0;padding:0}
-.facts>div{padding:clamp(16px,2.4vw,28px);border-radius:18px;background:#fff;text-align:center;border:1px solid var(--line)}
-.facts dt{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
-.facts dd{margin:8px 0 0;display:flex;align-items:baseline;justify-content:center;gap:4px;color:var(--ink)}
-.facts b{font-family:var(--display);font-size:clamp(30px,5vw,56px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.facts small{font-size:13px;color:var(--muted)}
-
 /* page transition + mobile menu */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:fade-out .22s ease both}
@@ -643,4 +635,3 @@ dialog[open]{animation:menu-in .35s cubic-bezier(.2,.7,.2,1) both}
 dialog[open] nav a{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 dialog[open] nav a:nth-child(1){animation-delay:.06s}dialog[open] nav a:nth-child(2){animation-delay:.1s}dialog[open] nav a:nth-child(3){animation-delay:.14s}dialog[open] nav a:nth-child(4){animation-delay:.18s}dialog[open] nav a:nth-child(5){animation-delay:.22s}dialog[open] nav a:nth-child(6){animation-delay:.26s}
 @keyframes menu-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-@media (max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.facts>div{padding:14px 6px}.facts b{font-size:clamp(22px,7vw,30px)}}
