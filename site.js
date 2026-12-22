@@ -92,16 +92,29 @@ function articleRow(item){
   if(item.excerpt)box.append(el("p",null,item.excerpt));
   a.append(box);li.append(a);return li;
 }
+function articleCard(item){
+  const li=el("li"),a=el("a");a.href="insights.html?slug="+encodeURIComponent(item.slug);
+  const fig=el("div","card-thumb");
+  if(item.thumb){const img=el("img");img.src=item.thumb+"?w=640&fit=max&auto=format";img.alt=item.thumbAlt||"";img.loading="lazy";fig.append(img);}
+  else fig.classList.add("is-empty");
+  const body=el("div","card-body");
+  const meta=el("p","card-meta");
+  const time=el("time",null,fmtDate(item.publishedAt));time.dateTime=item.publishedAt;
+  meta.append(time,el("span","news-category",item.category||"記事"));
+  body.append(meta,el("strong",null,item.title));
+  if(item.excerpt)body.append(el("p","card-excerpt",item.excerpt));
+  a.append(fig,body);li.append(a);return li;
+}
 async function loadInsights(){
   const home=document.querySelector("#insights");
-  const list=document.querySelector(".insight-list");
+  const list=document.querySelector(".insight-list,.insight-cards");
   if(!list)return;
   const q=new URLSearchParams(location.search);
   const empty=()=>list.replaceChildren(el("li","empty",list.dataset.empty||"公開中の記事はありません。"));
   try{
     if(home){
       const items=await sanity('*['+ART_BASE+'] | order(publishedAt desc)[0...3]{'+ART_FIELDS+'}');
-      if(Array.isArray(items)&&items.length){list.replaceChildren(...items.map(articleRow));home.hidden=false;}
+      if(Array.isArray(items)&&items.length){list.replaceChildren(...items.map(articleCard));home.hidden=false;}
       return;
     }
     const category=q.get("category")||"";
@@ -121,3 +134,17 @@ async function loadInsights(){
 }
 loadNews();
 loadInsights();
+
+/* back-to-top button */
+(function(){
+  const a=document.createElement("a");
+  a.className="to-top";a.href="#main";a.setAttribute("aria-label","ページの先頭へ戻る");
+  a.innerHTML='<span aria-hidden="true">↑</span>Page top';
+  document.body.append(a);
+  const toggle=()=>a.classList.toggle("is-visible",window.scrollY>600);
+  addEventListener("scroll",toggle,{passive:true});toggle();
+  const footer=document.querySelector(".footer");
+  if(footer&&"IntersectionObserver" in window){
+    new IntersectionObserver(([entry])=>a.classList.toggle("is-at-footer",entry.isIntersecting)).observe(footer);
+  }
+})();

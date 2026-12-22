@@ -15,6 +15,13 @@
       "continue": true
     },
     {
+      "src": "/recruit\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
       "src": "/index\\.html",
       "status": 308,
       "headers": {

@@ -9,7 +9,7 @@ const groups = {
   insights: { filter: '_type == "article" && (!defined(siteKey) || siteKey == "corporate")', label: "記事", type: "Article" },
 };
 const commonFields = 'title, seoTitle, seoDescription, noindex, seoNoIndex, publishedAt, "updatedAt": _updatedAt, category, "slug": slug.current, externalUrl';
-const articleFields = '"excerpt": summary, "author": select(defined(author->name) => author->name, author), "image": thumbnail.asset->url, "imageAlt": thumbnail.alt, "blocks": body[]{..., _type == "image" => {"url": asset->url, alt}}';
+const articleFields = '"excerpt": summary, "author": select(defined(author->name) => author->name, author), "image": thumbnail.asset->url, "imageAlt": thumbnail.alt, body, "blocks": body[]{..., _type == "image" => {"url": asset->url, alt}}';
 
 const readTemplate = (filename) => readFile(path.join(__dirname, "..", filename), "utf8");
 const text = (value) => typeof value === "string" ? value : "";
@@ -50,9 +50,59 @@ function imageUrl(value) {
   return image.href;
 }
 
+function paragraphText(value) {
+  const parts = [];
+  let cursor = 0;
+  for (const match of value.matchAll(/\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+    const href = safeUrl(match[2], ["https:", "http:"]);
+    if (!href) continue;
+    parts.push(escape(value.slice(cursor, match.index)),
+      '<a href="' + escape(href) + '" rel="noopener">' + escape(match[1]) + "</a>");
+    cursor = match.index + match[0].length;
+  }
+  parts.push(escape(value.slice(cursor)));
+  return parts.join("");
+}
+
+function lines(raw) {
+  const out = [];
+  let list = null;
+  const close = () => { if (list) out.push("</" + list + ">"); list = null; };
+  for (const line of raw.split(/\r?\n/)) {
+    const bullet = line.match(/^\s*[・･]\s*(.+)$/);
+    const number = line.match(/^\s*\d+[.．]\s*(.+)$/);
+    const kind = bullet ? "ul" : number ? "ol" : "";
+    if (kind) {
+      if (list !== kind) { close(); out.push("<" + kind + ' class="post-list">'); list = kind; }
+      out.push("<li>" + escape((bullet || number)[1].trim()) + "</li>");
+    } else if (line.trim()) {
+      close();
+      out.push("<p>" + paragraphText(line.trim()) + "</p>");
+    }
+  }
+  close();
+  return out.join("");
+}
+
 function paragraphs(body) {
   return text(body).split(/\r?\n\s*\r?\n/).filter((paragraph) => paragraph.trim())
-    .map((paragraph) => "<p>" + escape(paragraph) + "</p>").join("");
+    .map((paragraph) => {
+      const trimmed = paragraph.trim();
+      if (/^■\s*/.test(trimmed)) return "<h2>" + escape(trimmed.replace(/^■\s*/, "")) + "</h2>";
+      if (/^▼\s*/.test(trimmed)) {
+        const [heading, ...rest] = trimmed.replace(/^▼\s*/, "").split(/\r?\n/);
+        return "<h3>" + escape(heading) + "</h3>" + lines(rest.join("\n"));
+      }
+      const figure = trimmed.match(/^◇\s*(\S+)(?:\s*\|\s*(.*))?$/);
+      if (figure) {
+        const src = imageUrl(figure[1]);
+        const alt = (figure[2] || "").trim();
+        if (src) return '<figure class="post-figure post-photo"><img src="' + escape(src) + '" alt="' + escape(alt) + '" loading="lazy"></figure>';
+        return "";
+      }
+      if (/^※/.test(trimmed)) return '<p class="post-note">' + escape(trimmed).replace(/\r?\n/g, "<br>") + "</p>";
+      return lines(trimmed);
+    }).join("");
 }
 
 function spans(block) {
@@ -177,8 +227,21 @@ function renderPost(template, item, kind, group, related) {
   const thumbnail = image ? '<img class="post-thumb" src="' + escape(image) + '" alt="' + escape(item.imageAlt) + '">' : "";
   const links = related.length ? '<h2>関連記事</h2><ul class="insight-list">' + related.map((post) =>
     '<li><a href="' + escape(detailPath(kind, post.slug)) + '">' + escape(post.title) + '</a></li>').join("") + "</ul>" : "";
-  const body = metadata + thumbnail + renderBody(item.blocks, item.body) + links + backLink(kind, group.label);
-  return pageHtml(template, item.title, description, url, image || origin + "/assets/city.webp", schema, body, isNoindex(item), text(item.seoTitle).trim() || item.title);
+  let bodyText = item.body;
+  let eyebrow = "";
+  if (!Array.isArray(item.blocks) && typeof bodyText === "string") {
+    const m = bodyText.match(/^\s*◆\s*([^\r\n]{1,60})\s*(?:\r?\n|$)/);
+    if (m) { eyebrow = '<p class="eyebrow">' + escape(m[1].trim()) + "</p>"; bodyText = bodyText.slice(m[0].length); }
+  }
+  const isInsight = kind === "insights";
+  const intro = isInsight
+    ? "<h1>" + escape(item.title) + "</h1>" + metadata + thumbnail + eyebrow
+    : eyebrow + metadata + thumbnail;
+  const body = intro + renderBody(item.blocks, bodyText) + links + backLink(kind, group.label);
+  const layout = isInsight
+    ? template.replace(/<main id="main">\s*<header class="sub-hero">[\s\S]*?<\/header>/, '<main id="main" class="insight-detail">')
+    : template;
+  return pageHtml(layout, item.title, description, url, image || origin + "/assets/city.webp", schema, body, isNoindex(item), text(item.seoTitle).trim() || item.title);
 }
 
 async function sitemap(res) {

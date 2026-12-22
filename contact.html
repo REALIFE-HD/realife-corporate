@@ -25,33 +25,22 @@
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
-<header class="header"><a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ">REALIFE CORPORATION</a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="news.html"><strong>NEWS</strong><small>お知らせ</small></a><a href="about.html"><strong>ABOUT</strong><small>企業理念</small></a><a href="business.html"><strong>BUSINESS</strong><small>事業紹介</small></a><a href="company.html"><strong>COMPANY</strong><small>企業情報</small></a><a href="recruit.html"><strong>RECRUIT</strong><small>採用情報</small></a><a href="contact.html"><strong>CONTACT</strong><small>お問い合わせ</small></a></nav><button class="menu" type="button" aria-haspopup="dialog" aria-controls="navigation">MENU <span aria-hidden="true">☰</span></button></header>
+<header class="header"><a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ"><img src="assets/realife-logo.webp" alt="REALIFE CORPORATION" width="900" height="198"></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="news.html"><strong>NEWS</strong><small>お知らせ</small></a><a href="insights.html"><strong>INSIGHTS</strong><small>記事</small></a><a href="about.html"><strong>ABOUT</strong><small>企業理念</small></a><a href="business.html"><strong>BUSINESS</strong><small>事業紹介</small></a><a href="company.html"><strong>COMPANY</strong><small>企業情報</small></a><a href="contact.html"><strong>CONTACT</strong><small>お問い合わせ</small></a></nav><button class="menu" type="button" aria-haspopup="dialog" aria-controls="navigation">MENU <span aria-hidden="true">☰</span></button></header>
 <dialog id="navigation" aria-label="サイトメニュー">
-<div class="nav-head"><a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ">REALIFE CORPORATION</a><button class="close" type="button">CLOSE <span aria-hidden="true">×</span></button></div>
-<nav aria-label="メインナビゲーション"><a href="news.html"><strong>NEWS</strong><small>お知らせ</small></a><a href="about.html"><strong>ABOUT</strong><small>企業理念</small></a><a href="business.html"><strong>BUSINESS</strong><small>事業紹介</small></a><a href="company.html"><strong>COMPANY</strong><small>企業情報</small></a><a href="recruit.html"><strong>RECRUIT</strong><small>採用情報</small></a><a href="contact.html"><strong>CONTACT</strong><small>お問い合わせ</small></a></nav>
+<div class="nav-head"><a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ"><img src="assets/realife-logo.webp" alt="REALIFE CORPORATION" width="900" height="198"></a><button class="close" type="button">CLOSE <span aria-hidden="true">×</span></button></div>
+<nav aria-label="メインナビゲーション"><a href="news.html"><strong>NEWS</strong><small>お知らせ</small></a><a href="insights.html"><strong>INSIGHTS</strong><small>記事</small></a><a href="about.html"><strong>ABOUT</strong><small>企業理念</small></a><a href="business.html"><strong>BUSINESS</strong><small>事業紹介</small></a><a href="company.html"><strong>COMPANY</strong><small>企業情報</small></a><a href="contact.html"><strong>CONTACT</strong><small>お問い合わせ</small></a></nav>
 </dialog>
 <main id="main">
     <header class="sub-hero"><div class="photo"><img src="assets/city.webp" alt="" loading="lazy"></div><div class="wrap"><p class="eyebrow">CONTACT</p><h1>お問い合わせ</h1></div></header>
     <nav class="wrap breadcrumb" aria-label="パンくずリスト"><a href="/">TOP</a> <span aria-hidden="true">/</span> <span aria-current="page">お問い合わせ</span></nav>
-    <div class="wrap prose"><p>ご相談の内容を入力してください。</p>
-    <form class="corporate-inquiry" aria-describedby="inquiry-status">
-      <label>会社名（任意）<input name="company" autocomplete="organization" maxlength="150"></label>
-      <label>名前<input name="name" autocomplete="name" required maxlength="100"></label>
-      <label>メールアドレス<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-      <label>メールアドレス（確認）<input name="emailConfirmation" type="email" autocomplete="off" required maxlength="254"></label>
-      <label>電話番号（任意）<input name="phone" type="tel" autocomplete="tel" maxlength="32"></label>
-      <label>お問い合わせ内容<textarea name="message" rows="7" required maxlength="3000"></textarea></label>
-      <p><a href="privacy.html">プライバシーポリシー</a>をご確認のうえ送信してください。</p>
-      <div id="inquiry-challenge"></div>
-      <button class="button" disabled>送信する <span aria-hidden="true">→</span></button>
-      <p id="inquiry-status" role="status" aria-live="polite"></p>
-      <noscript>送信にはJavaScriptが必要です。メールでのお問い合わせは <a href="mailto:info@realife-biz.com">info@realife-biz.com</a> までお願いします。</noscript>
-    </form>
-    <script src="contact-inquiry.js" defer></script>
+    <div class="wrap prose">
+    <p>ご相談の内容を入力してください。送信前に<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+    <iframe class="inquiry-frame" src="https://erp.realife-coating.com/corporate-inquiry/new" title="お問い合わせフォーム"></iframe>
+    <p>フォームが表示されない場合は<a href="https://erp.realife-coating.com/corporate-inquiry/new" target="_blank" rel="noopener">こちら</a>。メールでも承ります。<a href="mailto:info@realife-biz.com">info@realife-biz.com</a></p>
     </div></main>
 <footer class="footer"><div class="wrap">
-<a class="brand" href="/" aria-label="REALIFE CORPORATION トップページ">REALIFE CORPORATION</a><p>TRANSFORM THE FUTURE</p><p>合同会社REALIFE</p>
-<nav aria-label="フッターナビゲーション"><a href="news.html">NEWS</a><a href="insights.html">INSIGHTS</a><a href="about.html">ABOUT</a><a href="business.html">BUSINESS</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a href="contact.html">CONTACT</a></nav>
+<p>TRANSFORM THE FUTURE</p><p>合同会社REALIFE</p>
+<nav aria-label="フッターナビゲーション"><a href="news.html">NEWS</a><a href="insights.html">INSIGHTS</a><a href="about.html">ABOUT</a><a href="business.html">BUSINESS</a><a href="company.html">COMPANY</a><a href="contact.html">CONTACT</a></nav>
 <div class="legal"><a href="privacy.html">PRIVACY POLICY</a><small>© REALIFE CORPORATION</small></div>
 </div></footer>
 </body>
