@@ -583,3 +583,64 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .scroll span{position:relative;overflow:hidden;flex:none;width:1px;height:54px;background:rgba(255,255,255,.3);font-size:0;animation:none}
 .scroll span::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:scroll-flow 1.8s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes scroll-flow{0%{top:-50%}100%{top:100%}}
+
+/* ======================================================================
+   Motion pack (2026-12-22): hero intro, header, parallax, marquee,
+   count-up, page transition, menu. All gated by reduced-motion below.
+   ====================================================================== */
+/* hero: slow zoom + staggered headline */
+@keyframes hero-zoom{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.hero-photo,.hero-video{animation:hero-zoom 16s cubic-bezier(.2,.6,.2,1) both}
+.hero h1 .line{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .line:nth-child(1){animation-delay:.15s}
+.hero h1 .line:nth-child(2){animation-delay:.4s}
+.hero p{animation:rise 1s cubic-bezier(.2,.7,.2,1) .75s both}
+.scroll{animation:fade-in 1s ease 1.4s both}
+
+/* header: gains depth and a smaller logo once scrolled */
+@supports (animation-timeline:scroll()){
+  @keyframes header-scrolled{to{box-shadow:0 6px 24px rgba(10,30,60,.1);background:rgba(255,255,255,.99)}}
+  @keyframes logo-shrink{to{height:28px}}
+  .header{animation:header-scrolled linear both;animation-timeline:scroll(root);animation-range:0 90px}
+  @media (min-width:851px){.header .brand img{animation:logo-shrink linear both;animation-timeline:scroll(root);animation-range:0 90px}}
+
+  /* gentle parallax drift on business images (uses `translate`, so reveal/hover stay intact) */
+  @keyframes drift{from{translate:0 22px}to{translate:0 -22px}}
+  .business-row>img{animation:reveal linear both,drift linear both;animation-timeline:view(),view();animation-range:entry 0% entry 35%,cover 0% cover 100%}
+}
+
+/* image hover (individual `scale` property avoids fighting reveal's transform) */
+.business-row>img{transition:scale .7s cubic-bezier(.2,.6,.2,1),box-shadow .5s ease;border-radius:18px}
+.business-row:hover>img{scale:1.025;box-shadow:0 18px 44px rgba(10,40,80,.16)}
+
+/* buttons: soft sheen sweep on hover */
+.button{position:relative;overflow:hidden}
+.button::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.button:hover::before{transform:translateX(120%)}
+
+/* running marquee band */
+.marquee{overflow:hidden;background:#fff;padding:clamp(14px,3vw,30px) 0;border-block:1px solid var(--line)}
+.marquee-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee-track span{flex:none;padding-right:clamp(28px,5vw,72px);font-family:var(--display);font-weight:500;letter-spacing:.06em;font-size:clamp(36px,8vw,104px);line-height:1;color:transparent;-webkit-text-stroke:1px #9fc4e6;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* facts strip (count-up) */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin:clamp(28px,4vw,48px) 0;padding:0}
+.facts>div{padding:clamp(16px,2.4vw,28px);border-radius:18px;background:#fff;text-align:center;border:1px solid var(--line)}
+.facts dt{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.facts dd{margin:8px 0 0;display:flex;align-items:baseline;justify-content:center;gap:4px;color:var(--ink)}
+.facts b{font-family:var(--display);font-size:clamp(30px,5vw,56px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts small{font-size:13px;color:var(--muted)}
+
+/* page transition + mobile menu */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fade-out .22s ease both}
+::view-transition-new(root){animation:fade-in .35s ease .05s both}
+@keyframes fade-out{to{opacity:0}}
+dialog[open]{animation:menu-in .35s cubic-bezier(.2,.7,.2,1) both}
+dialog[open] nav a{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+dialog[open] nav a:nth-child(1){animation-delay:.06s}dialog[open] nav a:nth-child(2){animation-delay:.1s}dialog[open] nav a:nth-child(3){animation-delay:.14s}dialog[open] nav a:nth-child(4){animation-delay:.18s}dialog[open] nav a:nth-child(5){animation-delay:.22s}dialog[open] nav a:nth-child(6){animation-delay:.26s}
+@keyframes menu-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.facts>div{padding:14px 6px}.facts b{font-size:clamp(22px,7vw,30px)}}
