@@ -85,6 +85,7 @@ dialog nav a:hover strong{color:var(--accent)}
 .scroll{position:absolute;right:var(--gutter);bottom:16px;display:grid;justify-items:center;gap:12px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.3em;writing-mode:vertical-rl}
 .scroll span{display:block;width:1px;height:70px;background:linear-gradient(#fff,#fff0);font-size:0;animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes drop-x{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
 .hero-video.is-playing{opacity:1}
 .hero-motion-toggle{position:absolute;left:var(--gutter);bottom:20px;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.55);background:rgba(13,27,46,.6);color:#fff;font:700 14px/1 Arial,sans-serif}
@@ -285,7 +286,7 @@ dialog nav a:hover strong{color:var(--accent)}
   .hero h1{font-size:clamp(32px,min(12vw,18svh),76px)}
   .hero p{letter-spacing:.14em}
   .scroll{right:var(--gutter);bottom:18px;display:flex;flex-direction:row;align-items:center;gap:10px;writing-mode:horizontal-tb;font-size:11px;line-height:1;letter-spacing:.24em}
-  .scroll span{flex:none;width:38px;height:1px;background:linear-gradient(90deg,#fff,#fff0)}
+  .scroll span{flex:none;width:38px;height:1px;background:linear-gradient(90deg,#fff,#fff0);animation-name:drop-x}
   .section-heading h2{font-size:clamp(40px,12vw,54px)}
   .news-section,.philosophy-layout,.business-row,.company-grid{grid-template-columns:1fr;gap:28px}
   .news-list a{grid-template-columns:max-content minmax(0,1fr) auto;gap:6px 14px;padding:18px 0}
