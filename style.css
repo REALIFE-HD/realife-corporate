@@ -560,3 +560,7 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
   .to-top{width:44px;height:44px;right:10px;bottom:12px;font-size:0;letter-spacing:0;background:rgba(0,128,217,.78);box-shadow:0 4px 12px rgba(0,60,110,.18)}
   .to-top span{font-size:18px}
 }
+
+/* header logo image */
+.header .brand img,.nav-head .brand img{display:block;width:auto;height:34px}
+@media (max-width:850px){.header .brand img,.nav-head .brand img{height:28px}}
