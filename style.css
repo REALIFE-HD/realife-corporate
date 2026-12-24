@@ -363,7 +363,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 #contact .section-heading h2{color:var(--accent);font-size:14px}
 #contact .section-heading p{color:var(--ink);font-size:clamp(28px,3.6vw,44px)}
 #contact p{color:var(--text)}
-#contact .button{border:0;color:#fff;min-width:min(100%,360px)}
+#contact .button{border:0;color:#fff;min-width:0}
 #contact .button:hover{background:#006bb8;color:#fff}
 
 /* footer: light grey */
