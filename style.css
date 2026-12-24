@@ -736,3 +736,5 @@ p+.quality-grid{margin-top:32px}
 .prose .block-body>h3.idea:first-child{margin-top:0}
 .block-body>p+.steps{margin-top:20px}
 .block-body>p+ul{margin-top:12px}
+.post-photo img[alt$="ロゴ"]{max-width:240px}
+.insight-detail .post h1{word-break:auto-phrase}
