@@ -16,7 +16,11 @@ const text = (value) => typeof value === "string" ? value : "";
 const escape = (value) => text(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[char]);
-const dateLabel = (value) => text(value).slice(0, 10).replaceAll("-", ".");
+// 日本時間の日付
+const dateLabel = (value) => {
+  const date = new Date(text(value));
+  return (Number.isNaN(date.getTime()) ? text(value) : new Date(date.getTime() + 9 * 3600000).toISOString()).slice(0, 10).replaceAll("-", ".");
+};
 const detailPath = (kind, slug) => "/" + kind + ".html?" + new URLSearchParams({ slug });
 const isNoindex = (item) => item.noindex === true || item.seoNoIndex === true;
 
