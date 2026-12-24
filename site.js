@@ -19,7 +19,7 @@ async function sanity(query,params={}){
   return (await response.json()).result;
 }
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function fmtDate(iso){if(typeof iso!=="string"||!iso.trim())return "";return iso.slice(0,10).replaceAll("-",".");}
+function fmtDate(iso){if(typeof iso!=="string"||!iso.trim())return "";const d=new Date(iso);return (isNaN(d)?iso:new Date(d.getTime()+9*3600000).toISOString()).slice(0,10).replaceAll("-",".");} // 日本時間の日付
 function safeUrl(value){try{const u=new URL(value);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch{}return null;}
 function renderFilter(nav,categories,current,base){
   if(!nav) return;
