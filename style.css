@@ -731,3 +731,8 @@ p+.quality-grid{margin-top:32px}
   .brand-intro .brand-logo{width:160px}
 }
 .service-section>section,.block>h2[id]{scroll-margin-top:32px}
+.business-intro{max-width:900px;margin-bottom:clamp(40px,5vw,64px)}
+.business-intro p{margin:0 0 14px;line-height:2}
+.prose .block-body>h3.idea:first-child{margin-top:0}
+.block-body>p+.steps{margin-top:20px}
+.block-body>p+ul{margin-top:12px}
