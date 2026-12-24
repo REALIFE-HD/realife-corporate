@@ -654,8 +654,7 @@ a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
 @media (max-width:850px){.menu{min-height:44px;min-width:44px}}
 
 .inquiry-frame { display: block; width: 100%; max-width: 720px; height: 760px; border: 0; }
-.service-details #bpo{grid-column:1/-1}
-.service-photo img[src*="bpo-service"]{height:auto;aspect-ratio:auto}
+.service-photo img[src*="bpo-service"]{object-fit:contain;background:#c80000}
 .prose h3.idea{margin-top:40px}
 .nowrap{white-space:nowrap}
 
