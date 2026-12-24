@@ -363,7 +363,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 #contact .section-heading h2{color:var(--accent);font-size:14px}
 #contact .section-heading p{color:var(--ink);font-size:clamp(28px,3.6vw,44px)}
 #contact p{color:var(--text)}
-#contact .button{border:0;color:#fff;min-width:min(100%,360px)}
+#contact .button{border:0;color:#fff;min-width:0}
 #contact .button:hover{background:#006bb8;color:#fff}
 
 /* footer: light grey */
@@ -687,11 +687,10 @@ p+.quality-grid{margin-top:32px}
 .prose .quality-item p{margin-top:4px;font-size:15px;line-height:1.8}
 
 /* services */
-.service-index{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;padding:0;font-size:15px}
 .service-section,.prose .service-section{margin:0;padding:40px 0;border-top:1px solid var(--line);border-bottom:0}
 .block-body>.service-section:first-child{padding-top:0;border-top:0}
 .block-body>.service-section:last-child{padding-bottom:0}
-.service-index+.service-section{margin-top:32px}
+.block-body>p+.service-section{margin-top:32px}
 .service-section>section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
 .service-section .service-photo{grid-column:2;grid-row:1;margin:0}
 .service-section .service-text{grid-column:1;grid-row:1}
@@ -731,7 +730,11 @@ p+.quality-grid{margin-top:32px}
   .brand-intro,.prose .brand-intro{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px}
   .brand-intro .brand-logo{width:160px}
 }
-@media(max-width:850px){
-  .service-index a{display:inline-flex;align-items:center;min-height:44px}
-}
 .service-section>section,.block>h2[id]{scroll-margin-top:32px}
+.business-intro{max-width:900px;margin-bottom:clamp(40px,5vw,64px)}
+.business-intro p{margin:0 0 14px;line-height:2}
+.prose .block-body>h3.idea:first-child{margin-top:0}
+.block-body>p+.steps{margin-top:20px}
+.block-body>p+ul{margin-top:12px}
+.post-photo img[alt$="ロゴ"]{max-width:240px}
+.insight-detail .post h1{word-break:auto-phrase}
