@@ -704,3 +704,15 @@ a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
   .dg-table tr{margin-bottom:12px;border:1px solid var(--line)}
   .dg-table td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent)}
 }
+
+/* スマートBPO brand card (solution page): white logo panel and full-width
+   pill button, matching the AQUAFINO brand card on the construction page */
+.brand-intro--smart-bpo .brand-logo-panel{background:#fff;border-radius:20px;padding:clamp(28px,5vw,48px) clamp(20px,5vw,48px);margin:0 0 26px}
+.brand-intro--smart-bpo .brand-logo{width:min(100%,460px);height:auto;margin:0 auto;border-radius:0}
+.brand-intro--smart-bpo .button{width:100%;justify-content:center}
+.brand-intro--smart-bpo .brand-description>span{display:inline-block}
+.brand-intro--smart-bpo p{text-wrap:pretty}
+@media(max-width:650px){
+  .brand-intro--smart-bpo .brand-logo{width:min(100%,340px)}
+  .brand-intro--smart-bpo .button{display:flex}
+}
