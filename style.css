@@ -11,6 +11,7 @@
   --pale:#eef6f8;
   --accent:#0080d9;       /* corporate sky blue */
   --accent-soft:#d9eefb;
+  --radius:6px;
   --gutter:clamp(24px,5vw,80px);
   --header:84px;
   --pad:clamp(80px,9vw,140px);
@@ -134,9 +135,6 @@ dialog nav a:hover strong{color:var(--accent)}
 .business-row img{aspect-ratio:1.57}
 .business-row h3{margin-top:10px}
 .business-row .lead{font-family:var(--serif);font-weight:600;color:var(--ink)}
-.business-row:nth-child(even) img{grid-column:2;grid-row:1}
-.business-row:nth-child(even)>div{grid-column:1;grid-row:1}
-.business-row .eyebrow{color:var(--accent)}
 .company-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1000px}
 .company-grid img{aspect-ratio:1.7}
 .company-grid a{display:block;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -196,7 +194,6 @@ dialog nav a:hover strong{color:var(--accent)}
 /* services (solution / aix / construction) */
 .service-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:40px}
 .service-details section{border-top:2px solid var(--ink);padding-top:20px}
-.service-details section .eyebrow{margin:0 0 8px}
 .service-details section h2,.service-details section h3{font-size:clamp(21px,2.6vw,27px);margin:0 0 14px}
 .service-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px}
 .service-table{width:100%;border-collapse:collapse;font-size:15px}
@@ -209,32 +206,17 @@ dialog nav a:hover strong{color:var(--accent)}
 .service-photo img[src*="aix-"]{aspect-ratio:1.4;object-position:center 42%}
 .service-section{margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:48px}
 .service-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.prose .service-section{margin-top:36px;margin-bottom:0;padding-bottom:36px}
 .service-text h3{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:0 0 16px}
 .service-text p{margin:0 0 16px;line-height:2}
 .prose .service-text .service-title{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:0 0 14px}
-.prose .service-text h4{font-family:var(--serif);font-size:clamp(17px,2vw,20px);line-height:1.5;margin:30px 0 12px;padding-left:14px;border-left:3px solid var(--accent);color:var(--ink)}
-.prose .service-text .eyebrow,.prose .service-details section .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 var(--heading-gap)}
-.prose .service-text .eyebrow::before,.prose .service-details section .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);flex:none}
 .service-list{margin-top:0}
-.service-item{padding:16px 0;border-top:1px solid var(--line)}
-.service-item:last-child{border-bottom:1px solid var(--line)}
-.service-item strong{display:block;font-size:clamp(16px,2vw,18px);margin-bottom:4px;color:var(--ink)}
 .service-item span{color:var(--text);line-height:1.7}
 .brand-intro{background:var(--pale);padding:clamp(24px,4vw,40px);margin-top:48px;border-left:4px solid var(--accent)}
-.prose .brand-intro{margin:28px 0 44px}
 .brand-intro h3{font-size:clamp(17px,2vw,20px);line-height:1.6;margin:0 0 16px;overflow-wrap:anywhere}
 .brand-intro p{margin:0 0 20px;line-height:1.9}
 .prose .brand-intro .brand-name{display:block;font-size:clamp(26px,4vw,36px);line-height:1.2;margin-bottom:8px;letter-spacing:.04em}
 .prose .brand-intro .brand-description{display:block;font-weight:600}
-.brand-intro .button,.prose .brand-intro .button{margin-top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.quality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:24px}
-.quality-item{padding:28px;border:1px solid var(--line);background:#fff;border-top:3px solid var(--accent)}
 .quality-item strong{display:block;font-size:clamp(16px,2vw,20px);margin-bottom:8px;color:var(--ink)}
-@media(min-width:1025px){
-  .service-section>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-  .service-section .service-photo{margin:0}
-}
 
 /* insights / news article */
 .filter,.pager{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:26px;font-size:14px}
@@ -269,11 +251,6 @@ dialog nav a:hover strong{color:var(--accent)}
 .corporate-inquiry button:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
 .corporate-inquiry button:disabled{opacity:.55}
 
-/* ---------- Scroll reveal (progressive enhancement) ---------- */
-@supports (animation-timeline:view()){
-  .section-heading,.philosophy-layout>*,.business-row>*,.company-grid a,.news-list li,.service-section,.service-details section,.quality-item{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-  @keyframes reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-}
 
 /* ---------- Responsive ---------- */
 @media(max-width:850px){
@@ -294,7 +271,6 @@ dialog nav a:hover strong{color:var(--accent)}
   .news-arrow{grid-column:3;grid-row:1/3;align-self:center}
   .news-list a:hover{padding-inline:0;background:none}
   .philosophy-layout img{order:-1;aspect-ratio:1.6;box-shadow:12px 12px 0 var(--accent-soft)}
-  .business-row:nth-child(even) img,.business-row:nth-child(even)>div{grid-column:auto;grid-row:auto}
   .company-grid{gap:36px}
   .business-row p:not(.eyebrow),.prose p,.philosophy-layout p{font-size:15px;line-height:1.95}
   .button{min-height:52px;padding-inline:20px}
@@ -307,9 +283,6 @@ dialog nav a:hover strong{color:var(--accent)}
   .service-table th{padding-right:0;padding-bottom:4px;border-bottom:1px solid var(--line)}
   .service-table td{border-top:none}
   .insight-list a{grid-template-columns:1fr;gap:14px}
-  .quality-grid{grid-template-columns:minmax(0,1fr)}
-  .prose .service-section{margin-top:24px;padding-bottom:28px}
-  .brand-intro .button{display:block;width:100%;text-align:center}
 }
 @media(max-width:600px){
   .footer .brand{font-size:clamp(20px,6.4vw,26px);letter-spacing:.05em}
@@ -353,8 +326,7 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 
 /* hero */
 .hero{background:#0d4f87}
-.hero::after{background:linear-gradient(115deg,rgba(0,128,217,.62) 0%,rgba(0,100,180,.28) 48%,rgba(6,30,60,.55) 100%)}
-.hero::before{content:"";position:absolute;z-index:-1;right:-6%;top:-18%;width:min(62vw,820px);aspect-ratio:1;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);transform:rotate(45deg);border-radius:8%;pointer-events:none}
+.hero::after{background:linear-gradient(180deg,rgba(6,24,48,.28),rgba(6,24,48,.5))}
 .hero h1{font-family:var(--sans);font-weight:800;letter-spacing:.01em;line-height:1.02}
 .hero p{font-family:var(--sans);font-weight:700;letter-spacing:.16em}
 .scroll{font-family:var(--sans);font-weight:700}
@@ -366,10 +338,9 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .section-heading h2{order:2;margin-top:8px;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:.2em;line-height:1.4;color:var(--accent);text-transform:uppercase}
 .center .section-heading{align-items:center;text-align:center}
 
-/* pill buttons with circular arrow */
-.button{gap:18px;padding:8px 10px 8px 30px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;letter-spacing:.06em}
+/* pill buttons */
+.button{gap:14px;padding:8px 28px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;letter-spacing:.04em}
 .button:hover:not(:disabled){background:#006bb8;color:#fff}
-.button span[aria-hidden="true"]{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--accent);font-size:15px}
 .button:hover span[aria-hidden="true"]{transform:translateX(3px)}
 
 /* news */
@@ -378,60 +349,49 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .news-list a:hover{background:var(--pale);border-radius:12px}
 
 /* rounded panels */
-.pale{background:var(--pale);border-top-left-radius:clamp(40px,9vw,140px)}
-.philosophy-layout img{border-radius:28px 28px 28px 96px;box-shadow:none}
-.business-row img{border-radius:28px 28px 28px 80px}
-.business-row:nth-child(even) img{border-radius:28px 28px 80px 28px}
-.company-grid img,.service-photo img{border-radius:24px}
+.pale{background:var(--pale)}
+.philosophy-layout img{border-radius:var(--radius);box-shadow:none}
+.company-grid img,.service-photo img{border-radius:var(--radius)}
 .company-grid a{border-bottom:0;padding-bottom:0}
 .company-grid strong{font-family:var(--sans);font-weight:800;letter-spacing:.08em;font-size:24px}
 .company-grid small{color:var(--accent);font-weight:700}
 .philosophy-layout h3,.business-row h3,.business-row .lead{font-family:var(--sans);font-weight:800}
-.business-row .eyebrow{color:var(--accent)}
 
 /* contact: pale-blue gradient panel */
 #contact{background:#fff;color:var(--text)}
-#contact .wrap{padding:clamp(48px,7vw,96px) var(--gutter);border-radius:32px;background:linear-gradient(135deg,#eaf5fc 0%,#cfe8f8 100%)}
+#contact .wrap{padding:clamp(48px,7vw,96px) var(--gutter);border-radius:var(--radius);background:var(--pale)}
 #contact .section-heading h2{color:var(--accent);font-size:14px}
 #contact .section-heading p{color:var(--ink);font-size:clamp(28px,3.6vw,44px)}
 #contact p{color:var(--text)}
 #contact .button{border:0;color:#fff;min-width:min(100%,360px)}
 #contact .button:hover{background:#006bb8;color:#fff}
-#contact.pale{border-top-left-radius:0}
 
-/* footer: light grey with large gradient tagline */
+/* footer: light grey */
 .footer{background:#f7f7f7;color:var(--ink)}
 .footer .brand{color:var(--ink)}
 .footer p{color:var(--muted);letter-spacing:.06em}
-.footer p:first-of-type{margin-top:6px;font-size:clamp(34px,6vw,76px);font-weight:900;line-height:1.1;letter-spacing:.01em;background:linear-gradient(90deg,#0080d9 0%,#14233a 70%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.footer p:first-of-type{margin-top:6px;font-weight:700;line-height:1.2;letter-spacing:.02em;color:var(--ink);margin-bottom:12px}
 .footer nav,.legal{border-top:1px solid var(--line);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.1em}
 .legal{color:var(--muted);font-weight:400}
 .footer a:hover{color:var(--accent)}
 
 /* sub pages */
-.sub-hero::after{background:linear-gradient(115deg,rgba(0,128,217,.55),rgba(6,30,60,.55))}
 .sub-hero .eyebrow{color:#fff}
 .sub-hero h1{font-family:var(--sans);font-weight:800}
 .prose h2,.prose h3,.message-title,.insight-list strong{font-family:var(--sans);font-weight:800}
 .prose>h2:first-child,.prose>h2:not(:first-child){position:relative}
 .prose dt{border-left-color:var(--accent);font-weight:800}
-.service-details section{border-top:3px solid var(--accent)}
-.brand-intro{background:var(--pale);border-left:0;border-radius:24px}
-.quality-item{border-radius:20px;border:1px solid var(--line);border-top:4px solid var(--accent)}
+.brand-intro{background:var(--pale);border-left:0;border-radius:var(--radius)}
 .corporate-inquiry :is(input,select,textarea){border-radius:10px}
 .corporate-inquiry button{border-radius:999px;background:var(--accent);border-color:var(--accent);padding-inline:48px;font-weight:800}
 .insight-list img{border-radius:14px}
 @media(max-width:850px){
   .brand{font-size:clamp(16px,4.8vw,20px)}
-  .pale{border-top-left-radius:48px}
-  .philosophy-layout img{border-radius:20px 20px 20px 56px}
-  .business-row img,.business-row:nth-child(even) img{border-radius:20px 20px 20px 56px}
-  #contact .wrap{border-radius:24px}
 }
 
 /* sub-page text column aligns with breadcrumb (left edge of .wrap) */
 .prose{max-width:none}
-.prose>*:not(.service-section):not(.service-details):not(.quality-grid){max-width:900px}
+.prose>:not(.block){max-width:900px}
 @media(max-width:850px){
   .brand{font-size:clamp(15px,4.2vw,19px);letter-spacing:.03em}
   .menu{padding-inline:14px;letter-spacing:.1em}
@@ -441,17 +401,14 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
   .menu,.close{padding-inline:9px;letter-spacing:.06em}
 }
 .company-sub-hero .photo img{object-position:center 45%}
-.company-sub-hero::after{background:linear-gradient(180deg,rgba(8,20,36,0) 35%,rgba(8,20,36,.62) 100%)}
 
 /* ---------- Sub-page refinements (aligned with the reference site) ---------- */
-/* hero: large English title, small Japanese subtitle, brand-blue overlay */
-.sub-hero::after{background:linear-gradient(115deg,rgba(0,128,217,.72) 0%,rgba(0,100,180,.38) 55%,rgba(6,30,60,.5) 100%)}
+/* hero: large English title, small Japanese subtitle, neutral navy scrim */
+.sub-hero::after{background:linear-gradient(180deg,rgba(6,24,48,.18) 0%,rgba(6,24,48,.68) 100%)}
 .sub-hero .eyebrow{font-family:var(--display);font-size:clamp(34px,6.4vw,76px);font-weight:500;letter-spacing:.03em;line-height:1.1;color:#fff}
 .sub-hero h1{margin-top:10px;font-size:clamp(14px,1.5vw,18px);font-weight:500;letter-spacing:.14em;line-height:1.6;color:#e6f2fc}
 
-/* article headings: short accent line on the divider */
 .prose>h2:not(:first-child){position:relative}
-.prose>h2:not(:first-child)::before{content:"";position:absolute;left:0;top:-1px;width:64px;height:3px;background:var(--accent)}
 .prose h2{letter-spacing:.04em}
 
 /* definition lists: blue label above the value, hairline rows */
@@ -487,8 +444,6 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
   .to-top{width:56px;height:56px}
 }
 
-/* company hero keeps a lighter overlay so the photo stays natural */
-.company-sub-hero::after{background:linear-gradient(180deg,rgba(0,128,217,0) 30%,rgba(6,30,60,.62) 100%)}
 
 /* INSIGHTS on the top page: card grid */
 .insights-section>div.insight-cards-wrap{max-width:none}
@@ -512,7 +467,6 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 @media (max-width:850px){.footer .brand,.legal a{display:inline-flex;align-items:center;min-height:44px}}
 
 /* AQUAFINO logo in the brand intro box */
-.brand-intro .brand-logo{display:block;width:min(100%,320px);height:auto;margin:0 0 14px;border-radius:12px}
 /* AQUAFINO brand name: keep on one line on narrow screens */
 .prose .brand-intro .brand-name{font-size:clamp(18px,4.8vw,36px);white-space:nowrap}
 /* header/menu logo: 44px tap target without changing its look */
@@ -575,7 +529,7 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 
 /* hero/footer headline size: smaller relative to screen */
 .hero h1{font-size:clamp(30px,min(6.2vw,15svh),96px);font-weight:600}
-.footer p:first-of-type{font-size:clamp(26px,4.6vw,60px)}
+.footer p:first-of-type{font-size:clamp(20px,2.2vw,28px)}
 @media (max-width:850px){.hero h1{font-size:clamp(28px,min(8.6vw,14svh),56px)}}
 
 /* SCROLL cue: centered at bottom, light flowing down a thin line */
@@ -608,17 +562,13 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 
   /* gentle parallax drift on business images (uses `translate`, so reveal/hover stay intact) */
   @keyframes drift{from{translate:0 22px}to{translate:0 -22px}}
-  .business-row>img{animation:reveal linear both,drift linear both;animation-timeline:view(),view();animation-range:entry 0% entry 35%,cover 0% cover 100%}
+  .business-row>img{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 }
 
 /* image hover (individual `scale` property avoids fighting reveal's transform) */
-.business-row>img{transition:scale .7s cubic-bezier(.2,.6,.2,1),box-shadow .5s ease;border-radius:18px}
-.business-row:hover>img{scale:1.025;box-shadow:0 18px 44px rgba(10,40,80,.16)}
+.business-row>img{transition:scale .7s cubic-bezier(.2,.6,.2,1);border-radius:var(--radius)}
+.business-row:hover>img{scale:1.015}
 
-/* buttons: soft sheen sweep on hover */
-.button{position:relative;overflow:hidden}
-.button::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
-.button:hover::before{transform:translateX(120%)}
 
 /* page transition + mobile menu */
 @view-transition{navigation:auto}
@@ -654,7 +604,6 @@ a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
 @media (max-width:850px){.menu{min-height:44px;min-width:44px}}
 
 .inquiry-frame { display: block; width: 100%; max-width: 720px; height: 760px; border: 0; }
-.service-photo img[src*="bpo-service"]{object-fit:contain;background:#c80000}
 .prose h3.idea{margin-top:40px}
 .nowrap{white-space:nowrap}
 
@@ -669,14 +618,13 @@ a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
 .dg-stairs li,.dg-cycle li{counter-increment:step;font-weight:700;color:var(--ink);line-height:1.6}
 .dg-stairs li::before,.dg-cycle li::before{content:counter(step,decimal-leading-zero);display:block;font-size:14px;letter-spacing:.08em;color:var(--accent)}
 .dg-stairs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end}
-.dg-stairs li{padding:14px 12px;min-height:96px;background:var(--pale);border-top:4px solid var(--accent)}
+.dg-stairs li{padding:14px 12px;min-height:96px;background:var(--pale)}
 .dg-stairs li:nth-child(2){min-height:128px}
 .dg-stairs li:nth-child(3){min-height:160px}
 .dg-stairs li:nth-child(4){min-height:192px}
 .dg-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.dg-flow li{position:relative;padding:20px 18px;border:1px solid var(--line);border-top:4px solid var(--accent)}
+.dg-flow li{position:relative;padding:20px 18px;border:1px solid var(--line)}
 .dg-flow li+li::before{content:"→";position:absolute;left:-23px;top:45%;color:var(--accent);font-weight:700}
-.dg-flow small{display:block;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .dg-flow strong{display:block;font-size:18px;color:var(--ink)}
 .prose .dg-flow p{font-size:14px;line-height:1.9;margin-top:8px}
 .dg-cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -704,14 +652,86 @@ a,button{-webkit-tap-highlight-color:rgba(0,128,217,.12)}
   .dg-table td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent)}
 }
 
-/* スマートBPO brand card (solution page): white logo panel and full-width
-   pill button, matching the AQUAFINO brand card on the construction page */
-.brand-intro--smart-bpo .brand-logo-panel{background:#fff;border-radius:20px;padding:clamp(28px,5vw,48px) clamp(20px,5vw,48px);margin:0 0 26px}
-.brand-intro--smart-bpo .brand-logo{width:min(100%,460px);height:auto;margin:0 auto;border-radius:0}
-.brand-intro--smart-bpo .button{width:100%;justify-content:center}
-.brand-intro--smart-bpo .brand-description>span{display:inline-block}
-.brand-intro--smart-bpo p{text-wrap:pretty}
-@media(max-width:650px){
-  .brand-intro--smart-bpo .brand-logo{width:min(100%,340px)}
-  .brand-intro--smart-bpo .button{display:flex}
+/* ======================================================================
+   Sub-page layout: heading on the left, content on the right.
+   Sections are separated by one hairline; no cards, no coloured edges.
+   ====================================================================== */
+.block{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.block:first-child{padding-top:0;border-top:0}
+.block:last-child{padding-bottom:0}
+.prose :is(h2,h3){word-break:auto-phrase}
+.prose .block>h2{margin-bottom:24px;font-size:clamp(22px,2.1vw,28px);letter-spacing:.02em}
+.prose .block--lead>h2{font-size:clamp(26px,3.6vw,46px);line-height:1.4}
+.block-body>:first-child,.prose .block-body>p:first-child{margin-top:0}
+.block-body>p{max-width:760px}
+@media(min-width:1025px){
+  .block:not(.block--lead){display:grid;grid-template-columns:260px minmax(0,1fr);gap:60px}
+  .prose .block:not(.block--lead)>h2{margin:0}
 }
+
+/* definition lists: label and value side by side */
+@media(min-width:651px){
+  .prose .block dl{display:grid;grid-template-columns:240px minmax(0,1fr);margin-top:24px}
+  .prose .block dl:first-child{margin-top:0}
+  .prose .block dt,.prose .block dd{margin:0;padding:20px 0;border-top:1px solid var(--line)}
+  .prose .block dt{padding-right:20px;line-height:1.8}
+  .prose .block dd{line-height:1.8}
+}
+.prose .block dt{color:var(--ink);font-size:15px;letter-spacing:.02em}
+
+/* issues / strengths: plain two-column ruled list */
+.quality-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-bottom:1px solid var(--line)}
+p+.quality-grid{margin-top:32px}
+.quality-item{padding:20px 0;border-top:1px solid var(--line)}
+.quality-item strong{display:block;font-size:17px;line-height:1.6;color:var(--ink)}
+.prose .quality-item p{margin-top:4px;font-size:15px;line-height:1.8}
+
+/* services */
+.service-index{list-style:none;display:flex;flex-wrap:wrap;gap:6px 24px;padding:0;font-size:15px}
+.service-section,.prose .service-section{margin:0;padding:40px 0;border-top:1px solid var(--line);border-bottom:0}
+.block-body>.service-section:first-child{padding-top:0;border-top:0}
+.block-body>.service-section:last-child{padding-bottom:0}
+.service-index+.service-section{margin-top:32px}
+.service-section>section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
+.service-section .service-photo{grid-column:2;grid-row:1;margin:0}
+.service-section .service-text{grid-column:1;grid-row:1}
+.service-section .service-list{grid-column:1/-1}
+.prose .service-text .service-title{font-size:clamp(20px,2vw,25px);margin-bottom:10px}
+.prose .service-text p{margin:0 0 12px;line-height:1.95}
+.service-text p:last-child{margin-bottom:0}
+.service-photo img[src*="bpo-service"]{aspect-ratio:1600/780}
+.service-item{display:grid;grid-template-columns:240px minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.8}
+.service-item:last-child{border-bottom:1px solid var(--line)}
+.service-item strong{color:var(--ink)}
+
+/* consultation steps (a real sequence, so it keeps its numbers) */
+.prose .steps{list-style:none;counter-reset:step;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.steps li{counter-increment:step;display:grid;grid-template-columns:32px 208px minmax(0,1fr);gap:4px 0;padding:16px 0;border-top:1px solid var(--line);line-height:1.8}
+.steps li::before{content:counter(step);font-weight:700;color:var(--accent)}
+.steps strong{color:var(--ink)}
+
+/* own-brand panels (スマートBPO, AQUAFINO) */
+.brand-intro,.prose .brand-intro{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center;margin:0 0 40px;padding:32px}
+.brand-intro .brand-logo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:var(--radius)}
+.brand-intro .brand-logo[src*="smart-bpo"]{padding:24px}
+.prose .brand-intro .brand-name{font-size:clamp(18px,2.2vw,26px)}
+.prose .brand-intro .brand-description{font-size:15px}
+.prose .brand-intro h3{margin-bottom:10px}
+.prose .brand-intro p{margin:0 0 8px;font-size:15px;line-height:1.9}
+.prose .brand-intro .button{margin-top:12px}
+.button>.aquafino{margin-right:-10px}
+
+@media(max-width:650px){
+  .quality-grid{grid-template-columns:minmax(0,1fr)}
+  .service-section>section{grid-template-columns:minmax(0,1fr)}
+  .service-section .service-photo,.service-section .service-text{grid-column:1;grid-row:auto}
+  .service-item{grid-template-columns:minmax(0,1fr);gap:0}
+  .steps li{grid-template-columns:28px minmax(0,1fr)}
+  .steps span{grid-column:2}
+  .brand-intro,.prose .brand-intro{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px}
+  .brand-intro .brand-logo{width:160px}
+}
+@media(max-width:850px){
+  .service-index a{display:inline-flex;align-items:center;min-height:44px}
+}
+.service-section>section,.block>h2[id]{scroll-margin-top:32px}
