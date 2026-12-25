@@ -605,6 +605,7 @@ a,button{-webkit-tap-highlight-color:rgba(0,114,195,.12)}
 
 .inquiry-frame { display: block; width: 100%; max-width: 720px; height: 760px; border: 0; }
 .prose h3.idea{margin-top:40px}
+.prose .aix-philosophy-logo{width:min(100%,360px);height:auto;object-fit:contain;margin:12px 0 0}
 .nowrap{white-space:nowrap}
 
 /* 共創事業ページの図解と表 */
