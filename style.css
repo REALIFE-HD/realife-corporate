@@ -742,13 +742,8 @@ p+.quality-grid{margin-top:32px}
 .insight-cards .card-thumb,.insight-cards .card-thumb img,.insight-list a>img{aspect-ratio:1280/624;height:auto;object-fit:cover}
 .insight-list strong,.insight-cards strong{word-break:auto-phrase}
 
-/* スマートBPO紹介動画：PCは横型、スマホは文字が読みやすい縦型 */
+/* スマートBPO紹介動画 */
 .brand-movie{margin:0 0 40px}
 .prose .brand-movie h3{margin:0 0 16px}
 .brand-movie video{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
-.brand-movie .movie-tall{display:none}
 .brand-movie figcaption{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.8}
-@media(max-width:650px){
-  .brand-movie .movie-wide{display:none}
-  .brand-movie .movie-tall{display:block;max-width:360px;margin-inline:auto}
-}
