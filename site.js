@@ -149,17 +149,6 @@ loadInsights();
   }
 })();
 
-/* YouTube: 表紙を押すまで読み込まない。JavaScript が使えないときはリンクとして YouTube が開く */
-document.querySelectorAll(".youtube-facade").forEach(a=>a.addEventListener("click",e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey) return;
-  e.preventDefault();
-  const f=document.createElement("iframe");
-  f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.youtube}?autoplay=1&playsinline=1&rel=0`;
-  f.title=a.dataset.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
-  f.referrerPolicy="strict-origin-when-cross-origin";
-  a.replaceWith(f);f.focus();
-}));
-
 ;(() => {
 // REA-1720: the latest tagged entry replaces all four values, never mix campaigns.
 function attribution() {
