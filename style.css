@@ -729,7 +729,7 @@ p+.quality-grid{margin-top:32px}
   .steps li{grid-template-columns:28px minmax(0,1fr)}
   .steps span{grid-column:2}
   .brand-intro,.prose .brand-intro{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 20px}
-  .brand-intro .brand-logo{width:160px}
+  .brand-intro:not(#smart-build) .brand-logo{width:160px}
 }
 .service-section>section,.block>h2[id]{scroll-margin-top:32px}
 .business-intro{max-width:900px;margin-bottom:clamp(40px,5vw,64px)}
