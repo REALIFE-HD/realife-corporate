@@ -161,22 +161,40 @@ document.querySelectorAll(".youtube-facade").forEach(a=>a.addEventListener("clic
 }));
 
 ;(() => {
+// REA-1720: the latest tagged entry replaces all four values, never mix campaigns.
+function attribution() {
   const key = 'realife.utm.v1'
-  const q = new URLSearchParams(location.search)
-  const tags = new URLSearchParams()
-  for (const k of ['utm_source','utm_medium','utm_campaign','utm_content']) {
-    const v = q.get(k)
-    if (v && /^[a-z0-9_-]{1,64}$/i.test(v) && !/[0-9]{9}/.test(v)) tags.set(k,v)
+  const fields = {
+    utm_source: /^(google|yahoo|bing|instagram|facebook|meta|line|x|youtube|tiktok|postiz|threads|newsletter|linkedin)$/i,
+    utm_medium: /^(social|organic|paid_social|cpc|email|referral|display|paid|qr|video)$/i,
+    utm_campaign: /^(CONTENT|CAMPAIGN|CMP|FLOOR|PET|POST|REA)[_-][0-9]{1,8}$/i,
+    utm_content: /^(CONTENT|CAMPAIGN|CMP|FLOOR|PET|POST|REA)[_-][0-9]{1,8}$/i,
   }
-  try {
-    if (tags.size) sessionStorage.setItem(key, JSON.stringify([Date.now(),tags.toString()]))
-    else {
-      const [time, data] = JSON.parse(sessionStorage.getItem(key) || '[]')
-      if (Date.now()-time < 1800000) for (const [k,v] of new URLSearchParams(data)) {
-        if (/^utm_(source|medium|campaign|content)$/.test(k) && /^[a-z0-9_-]{1,64}$/i.test(v) && !/[0-9]{9}/.test(v)) tags.set(k,v)
+  function parse(search) {
+    const q = new URLSearchParams(search)
+    const tags = new URLSearchParams()
+    for (const [k, rule] of Object.entries(fields)) {
+      const v = q.get(k)
+      if (v && q.getAll(k).length === 1 && rule.test(v)) {
+        tags.set(k, k === 'utm_source' || k === 'utm_medium' ? v.toLowerCase() : v.toUpperCase())
       }
     }
-  } catch {}
+    return tags
+  }
+  const fresh = parse(location.search)
+  try {
+    const now = Date.now()
+    if (fresh.size) sessionStorage.setItem(key, JSON.stringify([now, fresh.toString()]))
+    else if (Object.keys(fields).some(k => new URLSearchParams(location.search).has(k))) sessionStorage.removeItem(key)
+    else {
+      const [time, data] = JSON.parse(sessionStorage.getItem(key) || '[]')
+      if (Number.isFinite(time) && time <= now && now-time < 1800000 && typeof data === 'string') return parse(data)
+      sessionStorage.removeItem(key)
+    }
+  } catch { /* storage may be disabled */ }
+  return fresh
+}
+  const tags = attribution()
   if (!tags.size) return
   const base = 'https://erp.realife-coating.com/corporate-inquiry/new'
   for (const el of document.querySelectorAll('iframe[src],a[href]')) {
