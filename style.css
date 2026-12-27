@@ -436,14 +436,8 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 /* back-to-top (round, bottom right) */
 .to-top{position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);z-index:2;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(0,114,195,.92);color:#fff;font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.06em;line-height:1.3;text-align:center;box-shadow:0 6px 20px rgba(0,80,150,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility .3s}
 .to-top.is-visible{opacity:1;visibility:visible;transform:none}
-.to-top.is-at-footer{opacity:0;visibility:hidden;transform:translateY(8px)}
-.to-top:hover{background:var(--ink)}
+.footer .to-top:hover{background:var(--ink);color:white}
 .to-top span{display:block;font-size:16px;line-height:1}
-
-@media(max-width:850px){
-  .to-top{width:56px;height:56px}
-}
-
 
 /* INSIGHTS on the top page: card grid */
 .insights-section>div.insight-cards-wrap{max-width:none}
@@ -466,9 +460,6 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .prose a[href="privacy.html"]{white-space:nowrap}
 @media (max-width:850px){.footer .brand,.legal a{display:inline-flex;align-items:center;min-height:44px}}
 
-/* AQUAFINO logo in the brand intro box */
-/* AQUAFINO brand name: keep on one line on narrow screens */
-.prose .brand-intro .brand-name{font-size:clamp(18px,4.8vw,36px);white-space:nowrap}
 /* header/menu logo: 44px tap target without changing its look */
 .header .brand,.nav-head .brand{display:inline-flex;align-items:center;min-height:44px}
 /* photo cards: drop the loose full-width blue rule above each card */
@@ -509,10 +500,10 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .insight-detail .post-list li::before{content:none}
 .insight-detail .post-note{padding:0;border:0;background:none}
 
-/* back-to-top: keep it out of the reading column on phones */
-@media (max-width:850px){
-  .to-top{width:44px;height:44px;right:10px;bottom:12px;font-size:0;letter-spacing:0;background:rgba(0,114,195,.78);box-shadow:0 4px 12px rgba(0,60,110,.18)}
-  .to-top span{font-size:18px}
+/* Keep the link in the footer unless both side gutters fit a floating button. */
+@media (max-width:1439px){
+  .footer .to-top{position:static;display:flex;align-items:center;justify-content:flex-end;gap:8px;width:fit-content;height:auto;min-height:44px;margin-left:auto;border-radius:0;box-shadow:none;background:none;color:var(--accent);font-size:13px;visibility:visible;opacity:1;transform:none}
+  .footer .to-top:hover{text-decoration:underline;color:var(--ink);background:none}
 }
 
 /* header logo image */
@@ -571,9 +562,11 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 
 
 /* page transition + mobile menu */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:fade-out .22s ease both}
-::view-transition-new(root){animation:fade-in .35s ease .05s both}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:fade-out .22s ease both}
+  ::view-transition-new(root){animation:fade-in .35s ease .05s both}
+}
 @keyframes fade-out{to{opacity:0}}
 dialog[open]{animation:menu-in .35s cubic-bezier(.2,.7,.2,1) both}
 dialog[open] nav a{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
@@ -714,12 +707,19 @@ p+.quality-grid{margin-top:32px}
 .brand-intro,.prose .brand-intro{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center;margin:0 0 40px;padding:32px}
 .brand-intro .brand-logo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:var(--radius)}
 .brand-intro .brand-logo[src*="smart-bpo"]{padding:24px}
-.prose .brand-intro .brand-name{font-size:clamp(18px,2.2vw,26px)}
-.prose .brand-intro .brand-description{font-size:15px}
+.prose .brand-intro .brand-name{font-size:clamp(1rem,5vw,1.125rem);text-wrap:balance}
+@media(min-width:850px){.prose .brand-intro .brand-name{font-size:clamp(18px,2.2vw,26px)}}
+.prose .brand-intro .brand-description{font-size:15px;text-wrap:balance}
 .prose .brand-intro h3{margin-bottom:10px}
 .prose .brand-intro p{margin:0 0 8px;font-size:15px;line-height:1.9}
 .prose .brand-intro .button{margin-top:12px}
-.button>.aquafino{margin-right:-10px}
+.brand-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:20px}
+.prose .brand-actions .button{margin-top:0}
+.brand-actions a:not(.button){display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+@media(max-width:650px){
+  .prose .brand-intro .button{width:100%;padding-inline:clamp(16px,5vw,24px);gap:8px;letter-spacing:.01em;font-size:clamp(.8125rem,3.8vw,.9375rem)}
+  .brand-actions{justify-content:center;gap:4px}
+}
 
 @media(max-width:650px){
   .quality-grid{grid-template-columns:minmax(0,1fr)}

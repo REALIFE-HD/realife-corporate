@@ -140,13 +140,11 @@ loadInsights();
   const a=document.createElement("a");
   a.className="to-top";a.href="#main";a.setAttribute("aria-label","ページの先頭へ戻る");
   a.innerHTML='<span aria-hidden="true">↑</span>Page top';
-  document.body.append(a);
+  const footer=document.querySelector(".footer .wrap");
+  if (!footer) return;
+  footer.append(a);
   const toggle=()=>a.classList.toggle("is-visible",window.scrollY>600);
   addEventListener("scroll",toggle,{passive:true});toggle();
-  const footer=document.querySelector(".footer");
-  if(footer&&"IntersectionObserver" in window){
-    new IntersectionObserver(([entry])=>a.classList.toggle("is-at-footer",entry.isIntersecting)).observe(footer);
-  }
 })();
 
 ;(() => {
