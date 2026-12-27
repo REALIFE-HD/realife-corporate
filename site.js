@@ -159,3 +159,28 @@ document.querySelectorAll(".youtube-facade").forEach(a=>a.addEventListener("clic
   f.referrerPolicy="strict-origin-when-cross-origin";
   a.replaceWith(f);f.focus();
 }));
+
+;(() => {
+  const key = 'realife.utm.v1'
+  const q = new URLSearchParams(location.search)
+  const tags = new URLSearchParams()
+  for (const k of ['utm_source','utm_medium','utm_campaign','utm_content']) {
+    const v = q.get(k)
+    if (v && /^[a-z0-9_-]{1,64}$/i.test(v) && !/[0-9]{9}/.test(v)) tags.set(k,v)
+  }
+  try {
+    if (tags.size) sessionStorage.setItem(key, JSON.stringify([Date.now(),tags.toString()]))
+    else {
+      const [time, data] = JSON.parse(sessionStorage.getItem(key) || '[]')
+      if (Date.now()-time < 1800000) for (const [k,v] of new URLSearchParams(data)) {
+        if (/^utm_(source|medium|campaign|content)$/.test(k) && /^[a-z0-9_-]{1,64}$/i.test(v) && !/[0-9]{9}/.test(v)) tags.set(k,v)
+      }
+    }
+  } catch {}
+  if (!tags.size) return
+  const base = 'https://erp.realife-coating.com/corporate-inquiry/new'
+  for (const el of document.querySelectorAll('iframe[src],a[href]')) {
+    const attr = el.tagName === 'IFRAME' ? 'src' : 'href'
+    if (el.getAttribute(attr) === base) el.setAttribute(attr,base+'?'+tags)
+  }
+})()
