@@ -206,9 +206,7 @@ dialog nav a:hover strong{color:var(--accent)}
 .service-photo img[src*="aix-"]{aspect-ratio:1.4;object-position:center 42%}
 .service-section{margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:48px}
 .service-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-.service-text h3{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:0 0 16px}
 .service-text p{margin:0 0 16px;line-height:2}
-.prose .service-text .service-title{font-size:clamp(24px,3vw,32px);line-height:1.4;margin:0 0 14px}
 .service-list{margin-top:0}
 .service-item span{color:var(--text);line-height:1.7}
 .brand-intro{background:var(--pale);padding:clamp(24px,4vw,40px);margin-top:48px;border-left:4px solid var(--accent)}
@@ -685,11 +683,10 @@ p+.quality-grid{margin-top:32px}
 .block-body>.service-section:first-child{padding-top:0;border-top:0}
 .block-body>.service-section:last-child{padding-bottom:0}
 .block-body>p+.service-section{margin-top:32px}
-.service-section>section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 48px;align-items:start}
-.service-section .service-photo{grid-column:2;grid-row:1;margin:0}
-.service-section .service-text{grid-column:1;grid-row:1}
-.service-section .service-list{grid-column:1/-1}
-.prose .service-text .service-title{font-size:clamp(20px,2vw,25px);margin-bottom:10px}
+.service-section>section{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
+.prose .service-title{margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);font-size:clamp(20px,2vw,25px);line-height:1.4;text-wrap:balance}
+.service-section .service-photo{grid-column:2;grid-row:1/3;margin:0}
+.service-section .service-list{grid-column:1/-1;margin-top:24px}
 .prose .service-text p{margin:0 0 12px;line-height:1.95}
 .service-text p:last-child{margin-bottom:0}
 .service-photo img[src*="bpo-service"]{aspect-ratio:1600/780}
@@ -723,8 +720,9 @@ p+.quality-grid{margin-top:32px}
 
 @media(max-width:650px){
   .quality-grid{grid-template-columns:minmax(0,1fr)}
-  .service-section>section{grid-template-columns:minmax(0,1fr)}
-  .service-section .service-photo,.service-section .service-text{grid-column:1;grid-row:auto}
+  .service-section>section{display:block}
+  .prose .service-title{margin-bottom:18px;font-size:clamp(20px,5.6vw,23px)}
+  .service-section .service-photo{margin-bottom:18px}
   .service-item{grid-template-columns:minmax(0,1fr);gap:0}
   .steps li{grid-template-columns:28px minmax(0,1fr)}
   .steps span{grid-column:2}
