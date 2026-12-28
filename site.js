@@ -140,25 +140,12 @@ loadInsights();
   const a=document.createElement("a");
   a.className="to-top";a.href="#main";a.setAttribute("aria-label","ページの先頭へ戻る");
   a.innerHTML='<span aria-hidden="true">↑</span>Page top';
-  document.body.append(a);
+  const footer=document.querySelector(".footer .wrap");
+  if (!footer) return;
+  footer.append(a);
   const toggle=()=>a.classList.toggle("is-visible",window.scrollY>600);
   addEventListener("scroll",toggle,{passive:true});toggle();
-  const footer=document.querySelector(".footer");
-  if(footer&&"IntersectionObserver" in window){
-    new IntersectionObserver(([entry])=>a.classList.toggle("is-at-footer",entry.isIntersecting)).observe(footer);
-  }
 })();
-
-/* YouTube: 表紙を押すまで読み込まない。JavaScript が使えないときはリンクとして YouTube が開く */
-document.querySelectorAll(".youtube-facade").forEach(a=>a.addEventListener("click",e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey) return;
-  e.preventDefault();
-  const f=document.createElement("iframe");
-  f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.youtube}?autoplay=1&playsinline=1&rel=0`;
-  f.title=a.dataset.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
-  f.referrerPolicy="strict-origin-when-cross-origin";
-  a.replaceWith(f);f.focus();
-}));
 
 ;(() => {
 // REA-1720: the latest tagged entry replaces all four values, never mix campaigns.

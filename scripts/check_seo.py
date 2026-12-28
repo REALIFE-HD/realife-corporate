@@ -20,6 +20,7 @@ class Page(HTMLParser):
         self.title_parts = []
         self.in_title = False
         self.canonical = []
+        self.icons = []
         self.meta = defaultdict(list)
         self.ids = set()
         self.links = []
@@ -45,6 +46,8 @@ class Page(HTMLParser):
             self.schemas.append("")
         elif tag == "link" and attrs.get("rel") == "canonical":
             self.canonical.append(attrs.get("href"))
+        elif tag == "link" and "icon" in (attrs.get("rel") or "").split() and attrs.get("href"):
+            self.icons.append(attrs["href"])
         elif tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
 
@@ -83,10 +86,14 @@ def main():
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "Sitemap: " + ORIGIN + "/sitemap.xml" not in robots.splitlines():
         errors.append("robots.txt: canonical sitemap URL missing")
+    if not (ROOT / "favicon.ico").is_file():
+        errors.append("Missing favicon.ico fallback")
 
     for url, page in pages.items():
         if page.canonical != [url]:
             errors.append(f"{url}: expected exactly one self-referencing canonical")
+        if not page.icons:
+            errors.append(f"{url}: missing favicon link")
         if page.h1_count != 1:
             errors.append(f"{url}: expected exactly one H1")
         for key in REQUIRED_META:
@@ -116,7 +123,7 @@ def main():
             if not value or previous != url:
                 errors.append(f"{url}: empty or duplicate {field} (first seen on {previous})")
 
-        for href in page.links:
+        for href in page.links + page.icons:
             target = urlsplit(urljoin(url, href))
             if target.scheme not in ("http", "https") or target.netloc != HOST:
                 continue
