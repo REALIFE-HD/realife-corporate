@@ -232,7 +232,6 @@ dialog nav a:hover strong{color:var(--accent)}
 .insight-list a:hover strong{color:var(--accent)}
 .insights-section>div{max-width:960px}
 .post-meta{font-size:13px;color:var(--muted);letter-spacing:.06em}
-.post h2{margin-top:8px}
 .post-thumb{width:100%;margin:20px 0}
 .post h3{margin-top:36px;font-size:21px}
 .post blockquote{margin:18px 0;padding-left:18px;border-left:3px solid var(--accent)}
@@ -465,13 +464,11 @@ dialog nav strong{font-family:var(--sans);font-weight:800;letter-spacing:.06em;f
 .service-details section>img,.service-details section>figure{margin-top:0}
 /* article page: show the whole thumbnail instead of a squashed band */
 .post-thumb{display:block;height:auto;border-radius:16px}
-.post h2{margin-top:40px}
-.post h2:first-of-type{margin-top:8px}
 
 /* article page: warmer, easier to scan */
 .post>.eyebrow{margin:0 0 10px}
 .post>p:not(.eyebrow):not(.post-meta):not(.post-note):first-of-type{font-size:1.06em}
-.post h2{margin:64px 0 20px;padding:14px 18px 14px 18px;background:var(--pale);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;font-size:clamp(21px,2.6vw,26px);line-height:1.5}
+.post h2{margin:clamp(32px,4vw,40px) 0 20px;padding:14px 18px 14px 18px;background:var(--pale);border-left:5px solid var(--accent);border-radius:0 12px 12px 0;font-size:clamp(21px,2.6vw,26px);line-height:1.5}
 .post h3{margin:36px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent-soft);font-size:clamp(18px,2.2vw,21px);color:var(--ink)}
 .post-list{list-style:none;margin:16px 0;padding:18px 22px;background:var(--pale);border-radius:12px;line-height:1.9}
 .post-list li{position:relative;padding:3px 0 3px 26px}
@@ -490,7 +487,7 @@ ol.post-list li::before{content:counter(n);position:absolute;left:0;top:.45em;wi
 .insight-detail .post h1{font-size:clamp(27px,4vw,46px);font-weight:800;line-height:1.32;letter-spacing:.015em;color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
 .insight-detail .post-meta{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.02em}
 .insight-detail .post-thumb{margin:20px 0 clamp(20px,3vw,32px);border-radius:8px;box-shadow:none}
-.insight-detail .post h2{margin:clamp(28px,5vw,48px) 0 14px;padding:0 0 0 12px;border:0;border-inline-start:4px solid var(--accent);border-radius:0;background:none}
+.insight-detail .post h2{margin:clamp(32px,4vw,40px) 0 20px;padding:0 0 0 12px;border:0;border-inline-start:4px solid var(--accent);border-radius:0;background:none}
 .insight-detail .post h3{margin:24px 0 8px;padding:0;border:0}
 .insight-detail .post h4{margin:20px 0 8px;padding:6px 0 6px 12px;border-inline-start:4px solid var(--accent-soft);font-size:16px;line-height:1.5;color:var(--ink)}
 .insight-detail .post .post-list{margin:12px 0;padding:0 0 0 1.45em;background:none;list-style:revert}
