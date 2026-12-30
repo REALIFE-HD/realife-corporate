@@ -188,11 +188,11 @@ function attribution() {
     const attr = el.tagName === 'IFRAME' ? 'src' : 'href'
     if (el.getAttribute(attr) === base) el.setAttribute(attr,base+'?'+tags)
   }
-})()
+})();
 
 
 // A small blue circle follows desktop mouse movement; it never intercepts clicks.
-(function initPointerFollower(){
+;(function initPointerFollower(){
   const supported=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   if(!supported.matches) return;
   const dot=document.createElement("div");
