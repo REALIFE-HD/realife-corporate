@@ -199,22 +199,29 @@ function attribution() {
   dot.className="site-cursor-dot";
   dot.setAttribute("aria-hidden","true");
   document.body.appendChild(dot);
-  let frame=0,x=0,y=0,isLink=false;
+  let frame=0,x=0,y=0,targetX=0,targetY=0,isLink=false,visible=false;
   function hide(){
     if(frame){cancelAnimationFrame(frame);frame=0;}
+    visible=false;
     dot.classList.remove("is-visible","is-link");
   }
   function render(){
     frame=0;
+    const dx=targetX-x,dy=targetY-y;
+    const settled=Math.hypot(dx,dy)<.35;
+    if(settled){x=targetX;y=targetY;}
+    else{x+=dx*.55;y+=dy*.55;}
     dot.style.transform="translate3d("+ (x-5) +"px,"+ (y-5) +"px,0)";
     dot.classList.toggle("is-link",isLink);
     dot.classList.add("is-visible");
+    if(!settled)frame=requestAnimationFrame(render);
   }
   document.addEventListener("pointermove",event=>{
     if(!supported.matches||event.pointerType!=="mouse"){hide();return;}
     const target=event.target instanceof Element?event.target:null;
     if(!target||target.closest("input,textarea,select,[contenteditable=true],dialog[open]")){hide();return;}
-    x=event.clientX;y=event.clientY;
+    targetX=event.clientX;targetY=event.clientY;
+    if(!visible){x=targetX;y=targetY;visible=true;}
     isLink=!!target.closest("a[href],button:not(:disabled),[role=button]");
     if(!frame)frame=requestAnimationFrame(render);
   },{passive:true});

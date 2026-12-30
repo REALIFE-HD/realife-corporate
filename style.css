@@ -738,9 +738,9 @@ p+.quality-grid{margin-top:32px}
 
 
 /* Desktop pointer follower: one solid circle, no outer ring. */
-.site-cursor-dot{display:none;position:fixed;z-index:9999;top:0;left:0;width:16px;height:16px;margin:-3px 0 0 -3px;pointer-events:none;border-radius:50%;background:#7fc7ef;opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity .15s ease,width .18s ease,height .18s ease,margin .18s ease}
+.site-cursor-dot{display:none;position:fixed;z-index:9999;top:0;left:0;width:16px;height:16px;margin:-3px 0 0 -3px;pointer-events:none;border-radius:50%;background:var(--accent);opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity .15s ease,width .2s ease,height .2s ease,margin .2s ease}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .site-cursor-dot{display:block}
-  .site-cursor-dot.is-visible{opacity:1}
-  .site-cursor-dot.is-link{width:28px;height:28px;margin:-9px 0 0 -9px}
+  .site-cursor-dot.is-visible{opacity:.4}
+  .site-cursor-dot.is-link{width:32px;height:32px;margin:-11px 0 0 -11px}
 }
