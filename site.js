@@ -189,3 +189,38 @@ function attribution() {
     if (el.getAttribute(attr) === base) el.setAttribute(attr,base+'?'+tags)
   }
 })()
+
+
+// A small blue circle follows desktop mouse movement; it never intercepts clicks.
+(function initPointerFollower(){
+  const supported=matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  if(!supported.matches) return;
+  const dot=document.createElement("div");
+  dot.className="site-cursor-dot";
+  dot.setAttribute("aria-hidden","true");
+  document.body.appendChild(dot);
+  let frame=0,x=0,y=0,isLink=false;
+  function hide(){
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    dot.classList.remove("is-visible","is-link");
+  }
+  function render(){
+    frame=0;
+    dot.style.transform="translate3d("+ (x-5) +"px,"+ (y-5) +"px,0)";
+    dot.classList.toggle("is-link",isLink);
+    dot.classList.add("is-visible");
+  }
+  document.addEventListener("pointermove",event=>{
+    if(!supported.matches||event.pointerType!=="mouse"){hide();return;}
+    const target=event.target instanceof Element?event.target:null;
+    if(!target||target.closest("input,textarea,select,[contenteditable=true],dialog[open]")){hide();return;}
+    x=event.clientX;y=event.clientY;
+    isLink=!!target.closest("a[href],button:not(:disabled),[role=button]");
+    if(!frame)frame=requestAnimationFrame(render);
+  },{passive:true});
+  document.documentElement.addEventListener("pointerleave",hide);
+  window.addEventListener("blur",hide);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)hide();});
+  document.addEventListener("keydown",hide);
+  supported.addEventListener("change",hide);
+})();
