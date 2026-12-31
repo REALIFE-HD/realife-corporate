@@ -59,7 +59,7 @@ async function loadNews(){
   const q=new URLSearchParams(location.search);
   try{
     if(isHome){
-      const items=await sanity('*['+NEWS_BASE+'] | order(publishedAt desc)[0...5]{title,category,publishedAt,externalUrl,"slug":slug.current}');
+      const items=await sanity('*['+NEWS_BASE+'] | order(publishedAt desc)[0...3]{title,category,publishedAt,externalUrl,"slug":slug.current}');
       if(Array.isArray(items)) list.replaceChildren(...items.map(newsRow));
       return;
     }
